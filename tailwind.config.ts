@@ -14,6 +14,11 @@ export default {
     },
     extend: {
       colors: {
+        cineva: {
+          lime: "#e6ff54",
+          ink: "#101010",
+          surface: "#151515",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
