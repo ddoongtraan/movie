@@ -14,7 +14,7 @@ export default {
     },
     extend: {
       colors: {
-        cineva: {
+        vnua: {
           lime: "#e6ff54",
           ink: "#101010",
           surface: "#151515",

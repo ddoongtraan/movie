@@ -25,3 +25,11 @@ dist-ssr
 
 .config/
 !.env
+
+# Persisted cinema data and uploaded trailers
+data/db.json
+data/*.db
+data/*.db-wal
+data/*.db-shm
+uploads/trailers/*.mp4
+
