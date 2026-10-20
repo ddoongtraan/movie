@@ -4,14 +4,17 @@ import {
   Cinema,
   DEFAULT_CINEMA_ID,
   Movie,
+  Promotion,
   SHOWTIME_HOURS,
   Showtime,
   TOTAL_SEATS,
   User,
+  Voucher,
 } from "../../shared/api";
 import { getPool, initDatabase, withTransaction } from "./db";
 import { addDays, formatLocalDate } from "./ids";
 import { dbPath } from "./paths";
+import { seedPromotions } from "./promotions";
 
 export interface Database {
   movies: Movie[];
@@ -19,6 +22,8 @@ export interface Database {
   showtimes: Showtime[];
   users: User[];
   bookings: Booking[];
+  promotions: Promotion[];
+  vouchers: Voucher[];
 }
 
 const defaultImage =
@@ -193,6 +198,14 @@ export function ensureUpcomingShowtimes(db: Database): boolean {
   return added;
 }
 
+export function ensurePromotions(db: Database): boolean {
+  if (db.promotions.length > 0) return false;
+  const seeded = seedPromotions();
+  db.promotions.push(...seeded.promotions);
+  db.vouchers.push(...seeded.vouchers);
+  return true;
+}
+
 export function addShowtimesForMovie(db: Database, movieId: string): void {
   const cinemaId =
     db.cinemas.find((cinema) => cinema.id === DEFAULT_CINEMA_ID)?.id ||
@@ -213,8 +226,11 @@ function seedDatabase(): Database {
     showtimes: [],
     users: seedUsers(),
     bookings: [],
+    promotions: [],
+    vouchers: [],
   };
   ensureUpcomingShowtimes(db);
+  ensurePromotions(db);
   return db;
 }
 
@@ -227,12 +243,16 @@ function loadFromJson(): Database | null {
     showtimes: parsed.showtimes ?? [],
     users: parsed.users ?? seedUsers(),
     bookings: parsed.bookings ?? [],
+    promotions: parsed.promotions ?? [],
+    vouchers: parsed.vouchers ?? [],
   };
 }
 
 async function persist(data: Database): Promise<void> {
   await withTransaction(async (client) => {
     await client.query("DELETE FROM bookings");
+    await client.query("DELETE FROM vouchers");
+    await client.query("DELETE FROM promotions");
     await client.query("DELETE FROM showtimes");
     await client.query("DELETE FROM users");
     await client.query("DELETE FROM movies");
@@ -293,8 +313,9 @@ async function persist(data: Database): Promise<void> {
     for (const booking of data.bookings) {
       await client.query(
         `INSERT INTO bookings (
-          id, movie_id, cinema_id, showtime_id, seats, customer_name, customer_email, total, status, ticket_code, created_at
-        ) VALUES ($1, $2, $3, $4, $5::jsonb, $6, $7, $8, $9, $10, $11)`,
+          id, movie_id, cinema_id, showtime_id, seats, customer_name, customer_email,
+          subtotal, discount, voucher_code, total, status, ticket_code, created_at
+        ) VALUES ($1, $2, $3, $4, $5::jsonb, $6, $7, $8, $9, $10, $11, $12, $13, $14)`,
         [
           booking.id,
           booking.movieId,
@@ -303,10 +324,51 @@ async function persist(data: Database): Promise<void> {
           JSON.stringify(booking.seats),
           booking.customerName,
           booking.customerEmail,
+          booking.subtotal,
+          booking.discount,
+          booking.voucherCode,
           booking.total,
           booking.status,
           booking.ticketCode,
           booking.createdAt,
+        ],
+      );
+    }
+
+    for (const promotion of data.promotions) {
+      await client.query(
+        `INSERT INTO promotions (
+          id, name, description, discount_type, discount_value, quantity, start_date, end_date, status, min_seats, created_at
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+        [
+          promotion.id,
+          promotion.name,
+          promotion.description,
+          promotion.discountType,
+          promotion.discountValue,
+          promotion.quantity,
+          promotion.startDate,
+          promotion.endDate,
+          promotion.status,
+          promotion.minSeats,
+          promotion.createdAt,
+        ],
+      );
+    }
+
+    for (const voucher of data.vouchers) {
+      await client.query(
+        `INSERT INTO vouchers (
+          id, promotion_id, code, status, customer_email, booking_id, used_at
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+        [
+          voucher.id,
+          voucher.promotionId,
+          voucher.code,
+          voucher.status,
+          voucher.customerEmail,
+          voucher.bookingId,
+          voucher.usedAt,
         ],
       );
     }
@@ -315,13 +377,16 @@ async function persist(data: Database): Promise<void> {
 
 async function loadFromPostgres(): Promise<Database> {
   const db = getPool();
-  const [movies, cinemas, showtimes, users, bookings] = await Promise.all([
-    db.query("SELECT * FROM movies"),
-    db.query("SELECT * FROM cinemas"),
-    db.query("SELECT * FROM showtimes"),
-    db.query("SELECT * FROM users"),
-    db.query("SELECT * FROM bookings"),
-  ]);
+  const [movies, cinemas, showtimes, users, bookings, promotions, vouchers] =
+    await Promise.all([
+      db.query("SELECT * FROM movies"),
+      db.query("SELECT * FROM cinemas"),
+      db.query("SELECT * FROM showtimes"),
+      db.query("SELECT * FROM users"),
+      db.query("SELECT * FROM bookings"),
+      db.query("SELECT * FROM promotions"),
+      db.query("SELECT * FROM vouchers"),
+    ]);
 
   return {
     movies: movies.rows.map((row) => ({
@@ -368,6 +433,9 @@ async function loadFromPostgres(): Promise<Database> {
       seats: Array.isArray(row.seats) ? row.seats : JSON.parse(String(row.seats)),
       customerName: String(row.customer_name),
       customerEmail: String(row.customer_email),
+      subtotal: row.subtotal == null ? Number(row.total) : Number(row.subtotal),
+      discount: Number(row.discount ?? 0),
+      voucherCode: row.voucher_code == null ? null : String(row.voucher_code),
       total: Number(row.total),
       status: row.status as Booking["status"],
       ticketCode: String(row.ticket_code),
@@ -375,6 +443,36 @@ async function loadFromPostgres(): Promise<Database> {
         row.created_at instanceof Date
           ? row.created_at.toISOString()
           : String(row.created_at),
+    })),
+    promotions: promotions.rows.map((row) => ({
+      id: String(row.id),
+      name: String(row.name),
+      description: String(row.description),
+      discountType: row.discount_type as Promotion["discountType"],
+      discountValue: Number(row.discount_value),
+      quantity: Number(row.quantity),
+      startDate: String(row.start_date),
+      endDate: String(row.end_date),
+      status: row.status as Promotion["status"],
+      minSeats: Number(row.min_seats),
+      createdAt:
+        row.created_at instanceof Date
+          ? row.created_at.toISOString()
+          : String(row.created_at),
+    })),
+    vouchers: vouchers.rows.map((row) => ({
+      id: String(row.id),
+      promotionId: String(row.promotion_id),
+      code: String(row.code),
+      status: row.status as Voucher["status"],
+      customerEmail: row.customer_email == null ? null : String(row.customer_email),
+      bookingId: row.booking_id == null ? null : String(row.booking_id),
+      usedAt:
+        row.used_at == null
+          ? null
+          : row.used_at instanceof Date
+            ? row.used_at.toISOString()
+            : String(row.used_at),
     })),
   };
 }
@@ -384,11 +482,15 @@ async function load(): Promise<Database> {
   const current = await loadFromPostgres();
   if (current.movies.length === 0) {
     const imported = loadFromJson() ?? seedDatabase();
+    ensureUpcomingShowtimes(imported);
+    ensurePromotions(imported);
     await persist(imported);
     return imported;
   }
 
-  if (ensureUpcomingShowtimes(current)) {
+  const showtimesAdded = ensureUpcomingShowtimes(current);
+  const promotionsAdded = ensurePromotions(current);
+  if (showtimesAdded || promotionsAdded) {
     await persist(current);
   }
   return current;

@@ -4,19 +4,18 @@ import { useQuery } from "@tanstack/react-query";
 import {
   ArrowRight,
   Bell,
-  Film,
   MapPin,
   Menu,
   Play,
   Search,
   Sparkles,
   Star,
-  Ticket,
   UserRound,
   X,
 } from "lucide-react";
 import { mediaUrl } from "@/lib/api";
 import { cinemaApi, movieStatusLabel } from "@/lib/cinema";
+import { formatDiscount } from "@shared/discount";
 
 const makeDays = () => Array.from({ length: 7 }, (_, index) => {
   const date = new Date();
@@ -39,9 +38,13 @@ export default function Index() {
   const days = useMemo(makeDays, []);
   const moviesQuery = useQuery({ queryKey: ["movies"], queryFn: cinemaApi.movies });
   const featuredQuery = useQuery({ queryKey: ["featured-movie"], queryFn: cinemaApi.featuredMovie });
+  const promotionsQuery = useQuery({ queryKey: ["promotions-active"], queryFn: cinemaApi.activePromotions });
   const movies = moviesQuery.data ?? [];
   const featured = featuredQuery.data;
   const featuredTrailer = featured?.trailerUrl ? mediaUrl(featured.trailerUrl) : "";
+
+  const offers = promotionsQuery.data ?? [];
+  const offerHref = featured?.id ? `/booking/${featured.id}` : movies[0] ? `/booking/${movies[0].id}` : "#movies";
 
   const visibleMovies = useMemo(() => {
     return movies.filter((movie) => {
@@ -56,7 +59,7 @@ export default function Index() {
     <main className="min-h-screen overflow-hidden bg-[#101010] text-white">
       <header className="relative z-20 mx-auto flex max-w-[1320px] items-center justify-between px-5 py-5 lg:px-10">
         <Link to="/" className="flex items-center gap-2.5" aria-label="VNUA Cinema home">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#e6ff54] text-[#121212]"><Film size={19} strokeWidth={2.5} /></span>
+          <img src="/logo/logo-vnua.jpg" alt="Học viện Nông nghiệp Việt Nam" className="h-11 w-11 rounded-full object-cover" />
           <span className="text-xl font-extrabold tracking-[-0.06em]">vnua <span className="text-[#e6ff54]">cinema</span></span>
         </Link>
         <nav className="hidden items-center gap-8 text-sm font-medium text-white/60 md:flex">
@@ -95,10 +98,39 @@ export default function Index() {
         {!moviesQuery.isLoading && visibleMovies.length === 0 && <div className="rounded-2xl border border-dashed border-white/15 py-16 text-center text-white/40">Không tìm thấy phim phù hợp.</div>}
       </section>
 
-      <section id="offers" className="mx-auto max-w-[1320px] px-5 pb-20 lg:px-10"><div className="relative overflow-hidden rounded-3xl bg-[#e6ff54] p-7 text-[#111] sm:p-10 lg:p-14"><div className="relative z-10 max-w-[550px]"><p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-black/50">Ưu đãi dành riêng cho bạn</p><h2 className="text-4xl font-black leading-none tracking-[-0.06em] sm:text-5xl">Đi xem phim,<br />nhận thêm niềm vui.</h2><p className="mt-5 max-w-[390px] text-sm leading-6 text-black/60">Giảm đến 30% cho combo bắp nước khi đặt vé online. Áp dụng tại tất cả rạp VNUA Cinema.</p><button className="mt-7 rounded-full bg-[#111] px-5 py-3 text-sm font-bold text-white">Xem ưu đãi</button></div><div className="absolute -right-12 -top-20 h-72 w-72 rounded-full border-[35px] border-black/10 sm:h-96 sm:w-96 sm:border-[48px]" /><Ticket className="absolute bottom-8 right-10 rotate-12 text-black/10" size={130} strokeWidth={1} /></div></section>
+      <section id="offers" className="mx-auto max-w-[1320px] px-5 pb-20 lg:px-10">
+        <div className="mb-7">
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[#e6ff54]">Khuyến mại</p>
+          <h2 className="text-3xl font-bold tracking-[-0.04em]">Chương trình đang mở</h2>
+        </div>
+        {offers.length === 0 ? (
+          <div className="relative overflow-hidden rounded-3xl bg-[#e6ff54] p-7 text-[#111] sm:p-10">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-black/50">Ưu đãi</p>
+            <h3 className="mt-3 max-w-md text-4xl font-black tracking-[-0.06em]">Chưa có chương trình nào đang chạy.</h3>
+          </div>
+        ) : (
+          <div className="grid gap-4 md:grid-cols-2">
+            {offers.map((offer) => (
+              <article key={offer.id} className="rounded-3xl bg-[#e6ff54] p-7 text-[#111]">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-black/50">{formatDiscount(offer.discountType, offer.discountValue)}</p>
+                <h3 className="mt-3 text-3xl font-black tracking-[-0.05em]">{offer.name}</h3>
+                <p className="mt-3 max-w-md text-sm leading-6 text-black/60">{offer.description}</p>
+                <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-black/40">Mã voucher</p>
+                    <p className="mt-1 font-mono text-2xl font-black">{offer.sampleCode || "Hết mã"}</p>
+                    <p className="mt-2 text-xs text-black/50">Còn {offer.remaining}/{offer.quantity} · từ {offer.minSeats} ghế · {offer.startDate} đến {offer.endDate}</p>
+                  </div>
+                  <Link to={offerHref} className="rounded-full bg-[#111] px-5 py-3 text-sm font-bold text-white">Dùng khi đặt vé</Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
 
       {trailerOpen && <div className="fixed inset-0 z-50 grid place-items-center bg-black/80 p-5 backdrop-blur-sm"><div className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/10 bg-[#151515] p-3 shadow-2xl sm:p-5"><button onClick={() => setTrailerOpen(false)} className="absolute right-5 top-5 z-10 grid h-9 w-9 place-items-center rounded-full bg-black/60 text-white/70 hover:text-white" aria-label="Đóng trailer"><X size={18} /></button><div className="aspect-video overflow-hidden rounded-2xl bg-black">{featuredTrailer ? <video key={featuredTrailer} controls autoPlay poster={featured?.image} className="h-full w-full"><source src={featuredTrailer} type="video/mp4" /></video> : <div className="grid h-full place-items-center px-6 text-center text-sm text-white/45">Chưa có trailer MP4. Hãy tải file .mp4 lên trong trang quản trị.</div>}</div><div className="px-2 pb-1 pt-4"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#e6ff54]">Trailer nổi bật</p><h2 className="mt-1 text-xl font-bold">{featured?.title || "Một đêm tại VNUA Cinema"}</h2></div></div></div>}
-      <footer className="border-t border-white/10"><div className="mx-auto flex max-w-[1320px] flex-col gap-5 px-5 py-8 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between lg:px-10"><div className="flex items-center gap-2 font-bold text-white/80"><span className="grid h-6 w-6 place-items-center rounded-md bg-[#e6ff54] text-[#111]"><Film size={13} /></span> vnua cinema</div><div className="flex flex-wrap gap-5"><span className="flex items-center gap-1.5"><MapPin size={13} /> 12 rạp tại TP. Hồ Chí Minh</span><span className="flex items-center gap-1.5"><Bell size={13} /> Luôn có phim mới</span></div><span>© 2026 VNUA Cinema</span></div></footer>
+      <footer className="border-t border-white/10"><div className="mx-auto flex max-w-[1320px] flex-col gap-5 px-5 py-8 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between lg:px-10"><div className="flex items-center gap-2 font-bold text-white/80"><img src="/logo/logo-vnua.jpg" alt="" className="h-8 w-8 rounded-full object-cover" /> vnua cinema</div><div className="flex flex-wrap gap-5"><span className="flex items-center gap-1.5"><MapPin size={13} /> 12 rạp tại TP. Hồ Chí Minh</span><span className="flex items-center gap-1.5"><Bell size={13} /> Luôn có phim mới</span></div><span>© 2026 VNUA Cinema</span></div></footer>
     </main>
   );
 }

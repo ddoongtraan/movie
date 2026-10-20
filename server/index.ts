@@ -32,10 +32,21 @@ import {
   updateShowtime,
   updateUser,
 } from "./routes/cinema";
+import {
+  addPromotionVouchers,
+  createPromotion,
+  deletePromotion,
+  listActivePromotions,
+  listPromotions,
+  previewVoucher,
+  updatePromotion,
+  updateVoucher,
+} from "./routes/promotions";
 import { uploadTrailer } from "./lib/upload";
 import { uploadsDir, trailersDir } from "./lib/paths";
 import { getDatabaseInfo, initDatabase } from "./lib/db";
 import { store } from "./lib/store";
+import { getGoogleConfig, loginWithGoogle } from "./routes/auth";
 
 export function createServer() {
   fs.mkdirSync(trailersDir, { recursive: true });
@@ -81,6 +92,8 @@ export function createServer() {
   });
 
   app.get("/api/demo", handleDemo);
+  app.get("/api/auth/google/config", getGoogleConfig);
+  app.post("/api/auth/google", loginWithGoogle);
   app.get("/api/stats", getStats);
 
   app.get("/api/movies", listMovies);
@@ -111,6 +124,15 @@ export function createServer() {
   app.patch("/api/bookings/:id", updateBooking);
   app.delete("/api/bookings/:id", deleteBooking);
   app.post("/api/bookings/:id/pay", payBooking);
+
+  app.get("/api/promotions/active", listActivePromotions);
+  app.get("/api/promotions", listPromotions);
+  app.post("/api/promotions", createPromotion);
+  app.post("/api/promotions/:id/vouchers", addPromotionVouchers);
+  app.patch("/api/promotions/:id", updatePromotion);
+  app.delete("/api/promotions/:id", deletePromotion);
+  app.post("/api/vouchers/preview", previewVoucher);
+  app.patch("/api/vouchers/:id", updateVoucher);
 
   app.use(handleUploadError);
 

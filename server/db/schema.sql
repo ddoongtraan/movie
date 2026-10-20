@@ -59,3 +59,33 @@ CREATE TABLE IF NOT EXISTS bookings (
 CREATE INDEX IF NOT EXISTS idx_showtimes_movie_date ON showtimes(movie_id, date);
 CREATE INDEX IF NOT EXISTS idx_bookings_showtime ON bookings(showtime_id);
 CREATE INDEX IF NOT EXISTS idx_bookings_email ON bookings(customer_email);
+
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS subtotal INTEGER;
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS discount INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS voucher_code TEXT;
+
+CREATE TABLE IF NOT EXISTS promotions (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  description TEXT NOT NULL,
+  discount_type TEXT NOT NULL CHECK (discount_type IN ('PERCENT', 'AMOUNT')),
+  discount_value INTEGER NOT NULL,
+  quantity INTEGER NOT NULL,
+  start_date TEXT NOT NULL,
+  end_date TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('ACTIVE', 'PAUSED')),
+  min_seats INTEGER NOT NULL DEFAULT 1,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS vouchers (
+  id TEXT PRIMARY KEY,
+  promotion_id TEXT NOT NULL REFERENCES promotions(id) ON DELETE CASCADE,
+  code TEXT NOT NULL UNIQUE,
+  status TEXT NOT NULL CHECK (status IN ('AVAILABLE', 'RESERVED', 'USED', 'DISABLED')),
+  customer_email TEXT,
+  booking_id TEXT,
+  used_at TIMESTAMPTZ
+);
+
+CREATE INDEX IF NOT EXISTS idx_vouchers_promotion ON vouchers(promotion_id);

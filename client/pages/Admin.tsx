@@ -5,6 +5,7 @@ import {
   BarChart3,
   CalendarDays,
   Film,
+  Gift,
   LogOut,
   MapPin,
   Menu,
@@ -30,7 +31,9 @@ import {
   UserRole,
   UserStatus,
 } from "@shared/api";
+import { GoogleSignInButton } from "@/components/google-sign-in";
 import { mediaUrl } from "@/lib/api";
+import { PromotionAdmin } from "@/components/promotion-admin";
 import {
   bookingStatusLabel,
   cinemaApi,
@@ -41,13 +44,14 @@ import {
   userStatusLabel,
 } from "@/lib/cinema";
 
-type Section = "Tổng quan" | "Phim" | "Lịch chiếu" | "Rạp chiếu" | "Người dùng" | "Đơn vé";
+type Section = "Tổng quan" | "Phim" | "Lịch chiếu" | "Rạp chiếu" | "Người dùng" | "Đơn vé" | "Khuyến mại";
 
 const navItems: { label: Section; icon: typeof BarChart3 }[] = [
   { label: "Tổng quan", icon: BarChart3 },
   { label: "Phim", icon: Film },
   { label: "Lịch chiếu", icon: CalendarDays },
   { label: "Rạp chiếu", icon: MapPin },
+  { label: "Khuyến mại", icon: Gift },
   { label: "Người dùng", icon: Users },
   { label: "Đơn vé", icon: Ticket },
 ];
@@ -64,7 +68,7 @@ export default function Admin() {
       <aside className={`fixed inset-y-0 left-0 z-40 w-64 border-r border-black/5 bg-[#151515] p-5 text-white transition-transform lg:translate-x-0 ${mobileNav ? "translate-x-0" : "-translate-x-full"}`}>
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#e6ff54] text-black"><Film size={18} /></span>
+            <img src="/logo/logo-vnua.jpg" alt="Học viện Nông nghiệp Việt Nam" className="h-11 w-11 rounded-full object-cover" />
             <b className="text-xl tracking-[-0.06em]">vnua <span className="text-[#e6ff54]">cinema</span></b>
           </Link>
           <button onClick={() => setMobileNav(false)} className="lg:hidden"><X size={18} /></button>
@@ -121,6 +125,7 @@ function AdminBody({ section, onNavigate }: { section: Section; onNavigate: (sec
   const [cinemaModal, setCinemaModal] = useState<Cinema | "new" | null>(null);
   const [showtimeModal, setShowtimeModal] = useState<ShowtimeView | "new" | null>(null);
   const [userModal, setUserModal] = useState<User | "new" | null>(null);
+  const [promoToken, setPromoToken] = useState(0);
 
   const invalidate = (...keys: string[]) => keys.forEach((key) => queryClient.invalidateQueries({ queryKey: [key] }));
 
@@ -132,13 +137,16 @@ function AdminBody({ section, onNavigate }: { section: Section; onNavigate: (sec
         ? "Thêm rạp"
         : section === "Người dùng"
           ? "Thêm người dùng"
-          : "";
+          : section === "Khuyến mại"
+            ? "Thêm chương trình"
+            : "";
 
   const handleAdd = () => {
     if (section === "Phim") setMovieModal("new");
     if (section === "Lịch chiếu") setShowtimeModal("new");
     if (section === "Rạp chiếu") setCinemaModal("new");
     if (section === "Người dùng") setUserModal("new");
+    if (section === "Khuyến mại") setPromoToken((value) => value + 1);
   };
 
   return (
@@ -216,6 +224,7 @@ function AdminBody({ section, onNavigate }: { section: Section; onNavigate: (sec
           }}
         />
       )}
+      {section === "Khuyến mại" && <PromotionAdmin openToken={promoToken} />}
       {section === "Đơn vé" && (
         <BookingTable
           bookings={bookingsQuery.data ?? []}
@@ -282,21 +291,49 @@ function AdminBody({ section, onNavigate }: { section: Section; onNavigate: (sec
 function AdminLogin({ onLogin }: { onLogin: () => void }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+
+  const handleGoogle = async (credential: string) => {
+    setError("");
+    setIsGoogleLoading(true);
+    try {
+      await cinemaApi.googleLogin(credential, "admin");
+      onLogin();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Không đăng nhập được bằng Google");
+    } finally {
+      setIsGoogleLoading(false);
+    }
+  };
+
   return (
-    <main className="grid min-h-screen place-items-center bg-[#101010] p-5 text-white">
-      <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#191919] p-7 shadow-2xl sm:p-10">
+    <main className="relative grid min-h-screen place-items-center overflow-hidden p-5 text-white">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[#101010] bg-cover bg-center"
+        style={{ backgroundImage: "url('/logo/bg-login-cinema.png')" }}
+      />
+      <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
+      <div className="relative z-10 w-full max-w-md rounded-3xl border border-white/10 bg-[#191919]/90 p-7 shadow-2xl backdrop-blur-md sm:p-10">
         <Link to="/" className="flex items-center gap-2">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#e6ff54] text-black"><Film size={18} /></span>
+          <img src="/logo/logo-vnua.jpg" alt="Học viện Nông nghiệp Việt Nam" className="h-11 w-11 rounded-full object-cover" />
           <b className="text-xl tracking-[-0.06em]">vnua <span className="text-[#e6ff54]">cinema</span></b>
         </Link>
         <div className="mt-12">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#e6ff54]">Khu vực bảo mật</p>
-          <h1 className="mt-3 text-3xl font-black tracking-[-0.06em]">Đăng nhập quản trị</h1>
-          <p className="mt-3 text-sm leading-6 text-white/45">Quản lý phim, lịch chiếu, rạp, người dùng và đơn vé trong một nơi.</p>
+          <h1 className="mt-3 text-3xl font-black tracking-[-0.06em]">Đăng nhập </h1>
           <label className="mt-8 block text-xs font-semibold text-white/55">Email<input value={email} onChange={(event) => setEmail(event.target.value)} placeholder="admin@vnuacinema.vn" className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none focus:border-[#e6ff54]" /></label>
           <label className="mt-4 block text-xs font-semibold text-white/55">Mật khẩu<input value={password} onChange={(event) => setPassword(event.target.value)} type="password" placeholder="••••••••" className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none focus:border-[#e6ff54]" /></label>
-          <button data-testid="admin-login" disabled={!email || !password} onClick={onLogin} className="mt-6 w-full rounded-xl bg-[#e6ff54] py-3.5 text-sm font-bold text-black disabled:opacity-40">Đăng nhập</button>
-          <p className="mt-5 text-center text-[11px] text-white/25">Demo: nhập email và mật khẩu bất kỳ để tiếp tục</p>
+          <button data-testid="admin-login" disabled={!email || !password || isGoogleLoading} onClick={onLogin} className="mt-6 w-full rounded-xl bg-[#e6ff54] py-3.5 text-sm font-bold text-black disabled:opacity-40">Đăng nhập</button>
+          <div className="my-5 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white/30">
+            <span className="h-px flex-1 bg-white/10" />
+            hoặc
+            <span className="h-px flex-1 bg-white/10" />
+          </div>
+          <GoogleSignInButton onCredential={handleGoogle} onError={setError} />
+          {isGoogleLoading && <p className="mt-3 text-center text-xs text-white/40">Đang xác thực Google...</p>}
+          {error && <p className="mt-3 text-center text-xs text-red-300">{error}</p>}
+
         </div>
       </div>
     </main>
@@ -357,7 +394,7 @@ function Overview({ ticketsToday, revenue, showingMovies, users, revenueByDay, o
           </div>
           <p className="mt-2 text-sm leading-6 text-white/45">Các thao tác quản trị thường dùng.</p>
           <div className="mt-6 space-y-2">
-            {(["Phim", "Lịch chiếu", "Rạp chiếu"] as Section[]).map((item) => (
+            {(["Phim", "Lịch chiếu", "Khuyến mại"] as Section[]).map((item) => (
               <button key={item} onClick={() => onNavigate(item)} className="flex w-full items-center justify-between rounded-xl bg-white/5 px-4 py-3 text-sm text-white/75 hover:bg-white/10">
                 {item}<span>→</span>
               </button>
@@ -565,7 +602,7 @@ function BookingTable({ bookings, isLoading, onPay, onDelete }: {
               <td className="px-5 py-4 font-bold">{booking.ticketCode}</td>
               <td className="text-black/50">{booking.movieTitle} · {booking.seats.join(", ")}</td>
               <td className="text-black/50">{booking.customerName}</td>
-              <td><span className="rounded-full bg-[#eff7c5] px-2.5 py-1 text-[11px] font-bold text-[#718300]">{bookingStatusLabel[booking.status]} · {formatMoney(booking.total)}</span></td>
+              <td><span className="rounded-full bg-[#eff7c5] px-2.5 py-1 text-[11px] font-bold text-[#718300]">{bookingStatusLabel[booking.status]} · {formatMoney(booking.total)}{booking.discount > 0 ? ` · giảm ${formatMoney(booking.discount)}` : ""}</span></td>
               <td className="pr-5 text-right">
                 {booking.status === "PENDING" && (
                   <button onClick={() => onPay(booking)} className="mr-3 text-xs font-bold text-[#718300]">Thanh toán</button>

@@ -4,13 +4,23 @@ import {
   BookingView,
   Cinema,
   CinemaStatus,
+  AuthIntent,
+  AuthSession,
   DashboardStats,
+  DiscountType,
+  GoogleAuthConfig,
   Movie,
   MovieStatus,
+  Promotion,
+  PromotionPhase,
+  PromotionPublic,
+  PromotionView,
   ShowtimeView,
   User,
   UserRole,
   UserStatus,
+  VoucherPreview,
+  VoucherStatus,
 } from "@shared/api";
 import { apiFetch } from "./api";
 
@@ -38,6 +48,25 @@ export const bookingStatusLabel = {
   PENDING: "Chờ thanh toán",
   PAID: "Đã thanh toán",
 } as const;
+
+export const discountTypeLabel: Record<DiscountType, string> = {
+  PERCENT: "Phần trăm",
+  AMOUNT: "Số tiền",
+};
+
+export const promotionPhaseLabel: Record<PromotionPhase, string> = {
+  ACTIVE: "Đang chạy",
+  PAUSED: "Tạm dừng",
+  SCHEDULED: "Chưa bắt đầu",
+  ENDED: "Đã kết thúc",
+};
+
+export const voucherStatusLabel: Record<VoucherStatus, string> = {
+  AVAILABLE: "Chưa dùng",
+  RESERVED: "Đang giữ",
+  USED: "Đã dùng",
+  DISABLED: "Vô hiệu",
+};
 
 export function formatMoney(value: number): string {
   return `${value.toLocaleString("vi-VN")}đ`;
@@ -92,4 +121,32 @@ export const cinemaApi = {
     apiFetch<ApiItem<BookingView>>(`/bookings/${id}/pay`, { method: "POST" }).then((res) => res.data),
 
   stats: () => apiFetch<ApiItem<DashboardStats>>("/stats").then((res) => res.data),
+
+  activePromotions: () =>
+    apiFetch<ApiList<PromotionPublic>>("/promotions/active").then((res) => res.data),
+  promotions: () => apiFetch<ApiList<PromotionView>>("/promotions").then((res) => res.data),
+  createPromotion: (body: Partial<Promotion>) =>
+    apiFetch<ApiItem<PromotionView>>("/promotions", { method: "POST", body: JSON.stringify(body) }).then((res) => res.data),
+  updatePromotion: (id: string, body: Partial<Promotion>) =>
+    apiFetch<ApiItem<PromotionView>>(`/promotions/${id}`, { method: "PATCH", body: JSON.stringify(body) }).then((res) => res.data),
+  deletePromotion: (id: string) => apiFetch<void>(`/promotions/${id}`, { method: "DELETE" }),
+  addVouchers: (id: string, count: number) =>
+    apiFetch<ApiItem<PromotionView>>(`/promotions/${id}/vouchers`, {
+      method: "POST",
+      body: JSON.stringify({ count }),
+    }).then((res) => res.data),
+  updateVoucher: (id: string, status: "AVAILABLE" | "DISABLED") =>
+    apiFetch<void>(`/vouchers/${id}`, { method: "PATCH", body: JSON.stringify({ status }) }),
+  previewVoucher: (body: { code: string; seats: number }) =>
+    apiFetch<ApiItem<VoucherPreview>>("/vouchers/preview", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }).then((res) => res.data),
+
+  googleConfig: () => apiFetch<GoogleAuthConfig>("/auth/google/config"),
+  googleLogin: (credential: string, intent: AuthIntent) =>
+    apiFetch<AuthSession>("/auth/google", {
+      method: "POST",
+      body: JSON.stringify({ credential, intent }),
+    }),
 };

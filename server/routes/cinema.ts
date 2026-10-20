@@ -18,6 +18,7 @@ import {
   UserStatus,
 } from "../../shared/api";
 import { createId, formatLocalDate, slugify } from "../lib/ids";
+import { consumeVoucher, quoteVoucher, releaseVoucher, reserveVoucher } from "../lib/promotions";
 import { addShowtimesForMovie, store, fallbackMovieImage } from "../lib/store";
 import { deleteTrailerFile, deleteUploadedFile, trailerPublicUrl } from "../lib/upload";
 
@@ -66,6 +67,7 @@ const bookingSchema = z.object({
   customerName: z.string().trim().min(1),
   customerEmail: z.string().trim().email(),
   total: z.coerce.number().positive().optional(),
+  voucherCode: z.string().trim().min(1).optional(),
 });
 
 const bookingUpdateSchema = z.object({
@@ -132,14 +134,24 @@ function withBookingMeta(
   movies: Movie[],
   cinemas: Cinema[],
   showtimes: Showtime[],
+  promotions: { id: string; name: string }[] = [],
+  vouchers: { code: string; promotionId: string }[] = [],
 ): BookingView {
   const showtime = showtimes.find((item) => item.id === booking.showtimeId);
+  const voucher = vouchers.find(
+    (item) => item.code.toUpperCase() === (booking.voucherCode ?? "").toUpperCase(),
+  );
+  const promotion = promotions.find((item) => item.id === voucher?.promotionId);
   return {
     ...booking,
+    subtotal: booking.subtotal ?? booking.total,
+    discount: booking.discount ?? 0,
+    voucherCode: booking.voucherCode ?? null,
     movieTitle: movies.find((movie) => movie.id === booking.movieId)?.title,
     cinemaName: cinemas.find((cinema) => cinema.id === booking.cinemaId)?.name,
     date: showtime?.date,
     time: showtime?.time,
+    promotionName: promotion?.name,
   };
 }
 
@@ -543,7 +555,9 @@ export const listBookings: RequestHandler = async (_req, res) => {
   const db = await store.read();
   res.json({
     data: db.bookings
-      .map((booking) => withBookingMeta(booking, db.movies, db.cinemas, db.showtimes))
+      .map((booking) =>
+        withBookingMeta(booking, db.movies, db.cinemas, db.showtimes, db.promotions, db.vouchers),
+      )
       .sort((left, right) => right.createdAt.localeCompare(left.createdAt)),
   });
 };
@@ -563,6 +577,16 @@ export const createBooking: RequestHandler = async (req, res) => {
     const cinema = db.cinemas.find((item) => item.id === parsed.data.cinemaId);
     if (!cinema) return { error: "Không tìm thấy rạp", status: 404 as const };
 
+    const subtotal = parsed.data.seats.length * SEAT_PRICE;
+    let discount = 0;
+    let voucherCode: string | null = null;
+    if (parsed.data.voucherCode) {
+      const quoted = quoteVoucher(db, parsed.data.voucherCode, parsed.data.seats.length);
+      if ("error" in quoted) return { error: quoted.error, status: 400 as const };
+      discount = quoted.preview.discount;
+      voucherCode = quoted.preview.code;
+    }
+
     const showtime = findOrCreateShowtime(db.showtimes, parsed.data);
     if (!showtime) {
       return { error: "Thiếu suất chiếu hoặc ngày/giờ", status: 400 as const };
@@ -574,7 +598,6 @@ export const createBooking: RequestHandler = async (req, res) => {
       return { error: `Ghế đã được đặt: ${taken.join(", ")}`, status: 409 as const };
     }
 
-    const total = parsed.data.total ?? parsed.data.seats.length * SEAT_PRICE;
     const booking: Booking = {
       id: createId("booking"),
       movieId: parsed.data.movieId,
@@ -583,15 +606,28 @@ export const createBooking: RequestHandler = async (req, res) => {
       seats: parsed.data.seats,
       customerName: parsed.data.customerName,
       customerEmail: parsed.data.customerEmail,
-      total,
+      subtotal,
+      discount,
+      voucherCode,
+      total: subtotal - discount,
       status: "PENDING",
       ticketCode: ticketCode(parsed.data.movieId, parsed.data.seats),
       createdAt: new Date().toISOString(),
     };
     db.bookings.push(booking);
+    if (voucherCode) reserveVoucher(db.vouchers, voucherCode, booking.id);
     showtime.availableSeats = Math.max(0, showtime.totalSeats - occupied.length - booking.seats.length);
     upsertCustomer(db.users, booking.customerName, booking.customerEmail);
-    return { data: withBookingMeta(booking, db.movies, db.cinemas, db.showtimes) };
+    return {
+      data: withBookingMeta(
+        booking,
+        db.movies,
+        db.cinemas,
+        db.showtimes,
+        db.promotions,
+        db.vouchers,
+      ),
+    };
   });
 
   if ("error" in result) return res.status(result.status).json({ error: result.error });
@@ -607,7 +643,14 @@ export const updateBooking: RequestHandler = async (req, res) => {
     const index = db.bookings.findIndex((item) => item.id === routeId(req));
     if (index < 0) return null;
     db.bookings[index] = { ...db.bookings[index], ...parsed.data };
-    return withBookingMeta(db.bookings[index], db.movies, db.cinemas, db.showtimes);
+    return withBookingMeta(
+      db.bookings[index],
+      db.movies,
+      db.cinemas,
+      db.showtimes,
+      db.promotions,
+      db.vouchers,
+    );
   });
   if (!booking) return res.status(404).json({ error: "Không tìm thấy đơn vé" });
   return res.json({ data: booking });
@@ -617,6 +660,7 @@ export const deleteBooking: RequestHandler = async (req, res) => {
   const removed = await store.update((db) => {
     const index = db.bookings.findIndex((item) => item.id === routeId(req));
     if (index < 0) return false;
+    releaseVoucher(db.vouchers, db.bookings[index].id);
     db.bookings.splice(index, 1);
     return true;
   });
@@ -629,7 +673,15 @@ export const payBooking: RequestHandler = async (req, res) => {
     const current = db.bookings.find((item) => item.id === routeId(req));
     if (!current) return null;
     current.status = "PAID" as BookingStatus;
-    return withBookingMeta(current, db.movies, db.cinemas, db.showtimes);
+    consumeVoucher(db.vouchers, current.id, current.customerEmail);
+    return withBookingMeta(
+      current,
+      db.movies,
+      db.cinemas,
+      db.showtimes,
+      db.promotions,
+      db.vouchers,
+    );
   });
   if (!booking) return res.status(404).json({ error: "Không tìm thấy đơn vé" });
   return res.json({ data: booking });

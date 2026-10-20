@@ -11,6 +11,10 @@ export type CinemaStatus = "ACTIVE" | "MAINTENANCE";
 export type UserRole = "CUSTOMER" | "ADMIN";
 export type UserStatus = "ACTIVE" | "LOCKED";
 export type BookingStatus = "PENDING" | "PAID";
+export type DiscountType = "PERCENT" | "AMOUNT";
+export type PromotionStatus = "ACTIVE" | "PAUSED";
+export type PromotionPhase = "ACTIVE" | "PAUSED" | "SCHEDULED" | "ENDED";
+export type VoucherStatus = "AVAILABLE" | "RESERVED" | "USED" | "DISABLED";
 
 export const SEAT_PRICE = 95000;
 export const DEFAULT_CINEMA_ID = "landmark-81";
@@ -72,6 +76,9 @@ export interface Booking {
   seats: string[];
   customerName: string;
   customerEmail: string;
+  subtotal: number;
+  discount: number;
+  voucherCode: string | null;
   total: number;
   status: BookingStatus;
   ticketCode: string;
@@ -83,6 +90,65 @@ export interface BookingView extends Booking {
   cinemaName?: string;
   date?: string;
   time?: string;
+  promotionName?: string;
+}
+
+export interface Promotion {
+  id: string;
+  name: string;
+  description: string;
+  discountType: DiscountType;
+  discountValue: number;
+  quantity: number;
+  startDate: string;
+  endDate: string;
+  status: PromotionStatus;
+  minSeats: number;
+  createdAt: string;
+}
+
+export interface Voucher {
+  id: string;
+  promotionId: string;
+  code: string;
+  status: VoucherStatus;
+  customerEmail: string | null;
+  bookingId: string | null;
+  usedAt: string | null;
+}
+
+export interface PromotionView extends Promotion {
+  phase: PromotionPhase;
+  redeemed: number;
+  remaining: number;
+  vouchers: Voucher[];
+}
+
+export interface PromotionPublic {
+  id: string;
+  name: string;
+  description: string;
+  discountType: DiscountType;
+  discountValue: number;
+  quantity: number;
+  redeemed: number;
+  remaining: number;
+  startDate: string;
+  endDate: string;
+  minSeats: number;
+  sampleCode: string | null;
+}
+
+export interface VoucherPreview {
+  code: string;
+  promotionId: string;
+  promotionName: string;
+  discountType: DiscountType;
+  discountValue: number;
+  subtotal: number;
+  discount: number;
+  total: number;
+  remaining: number;
 }
 
 export interface DashboardStats {
@@ -104,4 +170,19 @@ export interface ApiItem<T> {
 export interface ApiErrorBody {
   error: string;
   details?: unknown;
+}
+
+export type AuthIntent = "admin" | "customer";
+
+export interface GoogleAuthConfig {
+  clientId: string | null;
+}
+
+export interface GoogleAuthRequest {
+  credential: string;
+  intent: AuthIntent;
+}
+
+export interface AuthSession {
+  user: User;
 }

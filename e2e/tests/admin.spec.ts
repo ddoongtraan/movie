@@ -4,7 +4,7 @@ import { loginAdmin } from "../helpers";
 test.describe("Trang quản trị", () => {
   test("yêu cầu đăng nhập trước khi vào dashboard", async ({ page }) => {
     await page.goto("/admin");
-    await expect(page.getByRole("heading", { name: "Đăng nhập quản trị" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Đăng nhập", exact: true })).toBeVisible();
     await expect(page.getByTestId("admin-login")).toBeDisabled();
   });
 
@@ -68,6 +68,6 @@ test.describe("Trang quản trị", () => {
   test("đăng xuất đưa về màn hình đăng nhập", async ({ page }) => {
     await loginAdmin(page);
     await page.getByRole("button", { name: "Đăng xuất" }).click();
-    await expect(page.getByRole("heading", { name: "Đăng nhập quản trị" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Đăng nhập", exact: true })).toBeVisible();
   });
 });

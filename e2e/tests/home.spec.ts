@@ -55,6 +55,6 @@ test.describe("Trang chủ", () => {
     await openHome(page);
     await page.getByRole("link", { name: "Đăng nhập" }).click();
     await expect(page).toHaveURL(/\/admin$/);
-    await expect(page.getByRole("heading", { name: "Đăng nhập quản trị" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Đăng nhập", exact: true })).toBeVisible();
   });
 });
