@@ -248,8 +248,23 @@ function loadFromJson(): Database | null {
   };
 }
 
+let writeQueue: Promise<void> = Promise.resolve();
+
+function enqueueWrite<T>(task: () => Promise<T>): Promise<T> {
+  const run = writeQueue.then(task, task);
+  writeQueue = run.then(
+    () => undefined,
+    () => undefined,
+  );
+  return run;
+}
+
 async function persist(data: Database): Promise<void> {
   await withTransaction(async (client) => {
+    await client.query(
+      `LOCK TABLE bookings, vouchers, promotions, showtimes, users, movies, cinemas
+       IN ACCESS EXCLUSIVE MODE`,
+    );
     await client.query("DELETE FROM bookings");
     await client.query("DELETE FROM vouchers");
     await client.query("DELETE FROM promotions");
@@ -498,16 +513,18 @@ async function load(): Promise<Database> {
 
 export const store = {
   async read(): Promise<Database> {
-    return load();
+    return enqueueWrite(() => load());
   },
   async write(db: Database): Promise<void> {
-    await persist(db);
+    await enqueueWrite(() => persist(db));
   },
   async update<T>(mutator: (db: Database) => T): Promise<T> {
-    const db = await load();
-    const result = mutator(db);
-    await persist(db);
-    return result;
+    return enqueueWrite(async () => {
+      const db = await load();
+      const result = mutator(db);
+      await persist(db);
+      return result;
+    });
   },
 };
 

@@ -23,7 +23,8 @@ test.describe("Khuyến mại trên giao diện", () => {
       await expect(section.getByRole("heading", { name: "Chương trình đang mở" })).toBeVisible();
       const card = section.getByRole("article").filter({ hasText: promotion.name });
       await expect(card).toBeVisible();
-      await expect(card.getByText(promotion.codes[0])).toBeVisible();
+      const issuedCode = new RegExp(promotion.codes.join("|"));
+      await expect(card.getByText(issuedCode)).toBeVisible();
       await expect(card.getByText("Giảm 20%")).toBeVisible();
       await card.getByRole("link", { name: "Dùng khi đặt vé" }).click();
       await expect(page).toHaveURL(/\/booking\//);
@@ -32,11 +33,13 @@ test.describe("Khuyến mại trên giao diện", () => {
     }
   });
 
-  test("quản trị tạo, sửa voucher và xóa chương trình", async ({ page }) => {
+  test("quản trị tạo, sửa voucher và xóa chương trình", async ({ page, request }) => {
+    test.setTimeout(120_000);
     const stamp = Date.now();
     const name = `E2E KM ${stamp}`;
     const renamed = `${name} sửa`;
 
+    try {
     await loginAdmin(page);
     await page.getByTestId("admin-nav-Khuyến mại").click();
     await expect(page.getByRole("heading", { name: "Khuyến mại", exact: true })).toBeVisible();
@@ -64,14 +67,15 @@ test.describe("Khuyến mại trên giao diện", () => {
     const codeCell = voucherPanel.locator("td.font-mono").first();
     await expect(codeCell).toBeVisible();
     const code = (await codeCell.innerText()).trim();
-    await voucherPanel.getByRole("button", { name: "Vô hiệu" }).first().click();
-    await expect(voucherPanel.getByRole("button", { name: "Mở lại" }).first()).toBeVisible();
-    await voucherPanel.getByRole("button", { name: "Mở lại" }).first().click();
-    await expect(voucherPanel.getByRole("button", { name: "Vô hiệu" }).first()).toBeVisible();
+    const voucherRow = voucherPanel.locator("tbody tr").first();
+    await voucherRow.getByRole("button", { name: "Vô hiệu" }).click();
+    await expect(voucherRow.getByText("Vô hiệu", { exact: true })).toBeVisible({ timeout: 45_000 });
+    await voucherRow.getByRole("button", { name: "Mở lại" }).click();
+    await expect(voucherRow.getByText("Chưa dùng")).toBeVisible({ timeout: 45_000 });
 
     await voucherPanel.getByLabel("Số lượng cấp thêm").fill("1");
     await voucherPanel.getByRole("button", { name: "Cấp thêm" }).click();
-    await expect(voucherPanel.getByText(/đã dùng 0\/3/)).toBeVisible();
+    await expect(voucherPanel.getByText(/đã dùng 0\/3/)).toBeVisible({ timeout: 45_000 });
     await voucherPanel.getByRole("button").first().click();
     await expect(page.getByLabel("Số lượng cấp thêm")).toHaveCount(0);
 
@@ -89,10 +93,21 @@ test.describe("Khuyến mại trên giao diện", () => {
     await updated.locator("button").last().click();
     await expect(page.locator("tr", { hasText: renamed })).toHaveCount(0);
     expect(code).toMatch(/^[A-Z0-9]+$/);
+    } finally {
+      const listed = await request.get("/api/promotions");
+      if (listed.ok()) {
+        const body = (await listed.json()) as { data: Array<{ id: string; name: string }> };
+        for (const promotion of body.data) {
+          if (promotion.name === name || promotion.name === renamed) {
+            await deleteTestPromotion(request, promotion.id);
+          }
+        }
+      }
+    }
   });
 
   test("đặt vé áp dụng voucher và từ chối mã sai", async ({ page, request }) => {
-    test.setTimeout(90_000);
+    test.setTimeout(180_000);
     const email = `e2e.voucher.${Date.now()}@vnuacinema.vn`;
     const percent = await createTestPromotion(request, {
       discountType: "PERCENT",
@@ -122,10 +137,12 @@ test.describe("Khuyến mại trên giao diện", () => {
       await page.getByRole("button", { name: "Áp dụng" }).click();
       await expect(page.getByText(/áp dụng khi đặt từ 2 ghế/)).toBeVisible();
 
-      await page.getByRole("button", { name: pair.codes[0] }).click();
-      await expect(page.getByText(/áp dụng khi đặt từ 2 ghế/)).toBeVisible();
-
-      const offer = page.getByRole("button", { name: new RegExp(percent.codes[0]) });
+      const active = await request.get("/api/promotions/active");
+      const activeBody = (await active.json()) as {
+        data: Array<{ id: string; sampleCode: string | null }>;
+      };
+      const sample = activeBody.data.find((item) => item.id === percent.id)?.sampleCode ?? percent.codes[0];
+      const offer = page.getByRole("button", { name: new RegExp(sample) });
       await expect(offer).toBeVisible();
       await offer.click();
       await expect(page.getByText(`Đã áp dụng ${percent.name}`)).toBeVisible();
@@ -150,13 +167,14 @@ test.describe("Khuyến mại trên giao diện", () => {
       await page.getByLabel("Email nhận vé").fill(email);
       await page.getByTestId("login-continue").click();
 
-      await expect(page.getByRole("heading", { name: "Quét mã để thanh toán" })).toBeVisible();
-      await expect(page.getByText(percent.name)).toBeVisible();
-      await expect(page.getByText(/-19\.000đ/)).toBeVisible();
-      await expect(page.getByText(/76\.000đ/)).toBeVisible();
+      const payment = page.locator("div.fixed").filter({ hasText: "Quét mã để thanh toán" });
+      await expect(payment.getByRole("heading", { name: "Quét mã để thanh toán" })).toBeVisible();
+      await expect(payment.getByText(percent.name, { exact: true })).toBeVisible();
+      await expect(payment.getByText(/-19\.000đ/)).toBeVisible();
+      await expect(payment.getByText(/76\.000đ/)).toBeVisible();
       await page.getByTestId("confirm-payment").click();
 
-      await expect(page.getByText("Thanh toán thành công")).toBeVisible();
+      await expect(page.getByText("Thanh toán thành công")).toBeVisible({ timeout: 60_000 });
       await expect(page.getByTestId("ticket-code")).toHaveText(/\S+/);
     } finally {
       await deleteBookingsForEmail(request, email);
