@@ -1,0 +1,38 @@
+services:
+  api:
+    image: ${BACKEND_IMAGE:?Set BACKEND_IMAGE to the release image}
+    container_name: movie-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      TZ: Asia/Ho_Chi_Minh
+      PORT: 3000
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in the server .env}
+      CORS_ORIGIN: ${CORS_ORIGIN:?Set CORS_ORIGIN in the server .env}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    volumes:
+      - uploads:/app/uploads
+    networks:
+      - proxy
+      - database
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${TRAEFIK_NETWORK:-proxy}
+      - traefik.http.routers.movie-api.rule=Host(`${BACKEND_DOMAIN:-movie-api.pfxsoft.com.vn}`)
+      - traefik.http.routers.movie-api.entrypoints=websecure
+      - traefik.http.routers.movie-api.tls=true
+      - traefik.http.routers.movie-api.tls.certresolver=le
+      - traefik.http.routers.movie-api.service=movie-api
+      - traefik.http.services.movie-api.loadbalancer.server.port=3000
+
+volumes:
+  uploads:
+    name: movie_uploads
+
+networks:
+  proxy:
+    external: true
+    name: ${TRAEFIK_NETWORK:-proxy}
+  database:
+    external: true
+    name: ${DATABASE_NETWORK:-backend}

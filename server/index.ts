@@ -44,24 +44,23 @@ import {
 } from "./routes/promotions";
 import { uploadTrailer } from "./lib/upload";
 import { uploadsDir, trailersDir } from "./lib/paths";
-import { getDatabaseInfo, initDatabase } from "./lib/db";
+import { getDatabaseInfo, getPool, initDatabase } from "./lib/db";
 import { store } from "./lib/store";
 import { getGoogleConfig, loginWithGoogle } from "./routes/auth";
 
 export function createServer() {
   fs.mkdirSync(trailersDir, { recursive: true });
-  const databaseReady = initDatabase()
-    .then(async () => {
-      await store.read();
-    })
-    .catch((error) => {
-      console.error("Không kết nối được PostgreSQL:", error);
-      return Promise.reject(error);
-    });
+  const databaseReady = initDatabase().then(async () => {
+    await store.read();
+  });
+
+  databaseReady.catch((error) => {
+    console.error("Không kết nối được PostgreSQL:", error);
+  });
 
   const app = express();
 
-  app.use(cors({ origin: process.env.CORS_ORIGIN?.split(",") ?? true }));
+  app.use(cors({ origin: process.env.CORS_ORIGIN?.split(",").map((origin) => origin.trim()).filter(Boolean) ?? true }));
   app.use(express.json({ limit: "2mb" }));
   app.use(express.urlencoded({ extended: true }));
   app.use("/uploads", express.static(path.resolve(uploadsDir)));
@@ -84,11 +83,13 @@ export function createServer() {
     res.json({ message: ping });
   });
 
-  app.get("/api/health", (_req, res) => {
-    res.json({
-      ok: true,
-      database: getDatabaseInfo(),
-    });
+  app.get("/api/health", async (_req, res) => {
+    try {
+      await getPool().query("SELECT 1");
+      res.json({ ok: true, database: getDatabaseInfo() });
+    } catch {
+      res.status(503).json({ ok: false, error: "Database unavailable" });
+    }
   });
 
   app.get("/api/demo", handleDemo);

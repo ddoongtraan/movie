@@ -24,7 +24,15 @@ dist-ssr
 *.sw?
 
 .config/
-!.env
+.env
+.env.*
+!.env.example
+!.env.production.example
+.vercel/
+artifacts/
+test-results/
+e2e/test-results/
+e2e/playwright-report/
 
 # Persisted cinema data and uploaded trailers
 data/db.json

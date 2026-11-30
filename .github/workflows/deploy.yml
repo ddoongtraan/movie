@@ -1,0 +1,103 @@
+name: Deploy backend
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: movie-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: production
+    env:
+      DEPLOY_HOST: ${{ vars.DEPLOY_HOST || '157.10.52.249' }}
+      DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '8888' }}
+      DEPLOY_USER: ${{ vars.DEPLOY_USER || 'root' }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/opt/movie' }}
+      BACKEND_URL: ${{ vars.VITE_API_URL || 'https://movie-api.pfxsoft.com.vn' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - name: Tag the exact commit that passed CI
+        id: release
+        env:
+          COMMIT_SHA: ${{ github.event.workflow_run.head_sha }}
+          CI_RUN: ${{ github.event.workflow_run.run_number }}
+        run: echo "tag=r${CI_RUN}-${COMMIT_SHA:0:12}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - name: Build release image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: movie-api:${{ steps.release.outputs.tag }}
+          cache-from: type=gha,scope=movie-backend
+      - name: Export image and checksum
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          docker save "movie-api:$RELEASE_TAG" | gzip > "movie-api-$RELEASE_TAG.tar.gz"
+          sha256sum "movie-api-$RELEASE_TAG.tar.gz" > "movie-api-$RELEASE_TAG.tar.gz.sha256"
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          test -n "$SSH_PRIVATE_KEY" || { echo 'Missing DEPLOY_SSH_KEY'; exit 1; }
+          test -n "$SSH_KNOWN_HOSTS" || { echo 'Missing DEPLOY_KNOWN_HOSTS'; exit 1; }
+          [[ "$DEPLOY_PATH" =~ ^/[a-zA-Z0-9_/-]+$ ]] || exit 1
+          [[ "$DEPLOY_PORT" =~ ^[0-9]+$ ]] || exit 1
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host movie-deploy
+            HostName $DEPLOY_HOST
+            Port $DEPLOY_PORT
+            User $DEPLOY_USER
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            BatchMode yes
+            StrictHostKeyChecking yes
+          EOF
+      - name: Upload release to the server
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          ssh movie-deploy "mkdir -p '$DEPLOY_PATH/incoming/$RELEASE_TAG'"
+          scp "movie-api-$RELEASE_TAG.tar.gz" "movie-api-$RELEASE_TAG.tar.gz.sha256" \
+            scripts/server/deploy.sh docker-compose.prod.yml \
+            "movie-deploy:$DEPLOY_PATH/incoming/$RELEASE_TAG/"
+      - name: Deploy with readiness checks and automatic rollback
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: ssh movie-deploy "bash '$DEPLOY_PATH/incoming/$RELEASE_TAG/deploy.sh' '$RELEASE_TAG' '$DEPLOY_PATH'"
+      - name: Verify the public API
+        run: curl --fail --silent --show-error --retry 12 --retry-all-errors --retry-delay 5 --max-time 15 "$BACKEND_URL/api/health"
+      - name: Release summary
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          echo "Deployed **movie-api:$RELEASE_TAG** to $BACKEND_URL" >> "$GITHUB_STEP_SUMMARY"
+          echo "Frontend: Vercel Git integration builds and deploys the Vite frontend independently." >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove SSH credentials
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

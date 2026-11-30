@@ -1,5 +1,6 @@
 {
   "buildCommand": "pnpm build:client",
+  "installCommand": "pnpm install --frozen-lockfile",
   "outputDirectory": "dist/spa",
   "framework": "vite",
   "rewrites": [
