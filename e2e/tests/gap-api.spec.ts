@@ -2,9 +2,9 @@ import { test, expect, type APIRequestContext } from "@playwright/test";
 import { localDate } from "../helpers";
 
 test.beforeEach(async ({ request }) => {
-  // These tests mutate data. Require explicit opt-in and a loopback API.
+  // Các kiểm thử này thay đổi dữ liệu. Chỉ chạy khi được cho phép và API nằm trên máy cục bộ.
   const url = new URL(process.env.E2E_BASE_URL || "http://127.0.0.1:4173");
-  expect(process.env.E2E_DISPOSABLE_DB, "Use a disposable test database").toBe("1");
+  expect(process.env.E2E_DISPOSABLE_DB, "Phải sử dụng cơ sở dữ liệu kiểm thử riêng").toBe("1");
   expect(["127.0.0.1", "localhost", "[::1]"]).toContain(url.hostname);
   expect((await request.get("/api/health")).ok()).toBeTruthy();
 });
@@ -31,7 +31,7 @@ async function fixture(request: APIRequestContext, run: (movie: Entity, cinema: 
   } finally { await remove(request, "/api/cinemas/"+cinema.id); }
 }
 
-test("MOV CIN SHOW API lifecycle, validation and duplicate schedule", async ({request}) => {
+test("MOV CIN SHOW - Kiểm tra thêm, sửa, xóa phim, rạp, lịch chiếu và lịch trùng", async ({request}) => {
   await fixture(request, async (movie, cinema, show) => {
     expect((await request.post("/api/movies",{data:{title:""}})).status()).toBe(400);
     expect((await request.post("/api/cinemas",{data:{name:"",rooms:0}})).status()).toBe(400);
@@ -51,7 +51,7 @@ test("MOV CIN SHOW API lifecycle, validation and duplicate schedule", async ({re
   });
 });
 
-test("USR duplicate email, validation, role and lock lifecycle", async ({request}) => {
+test("USR - Kiểm tra email trùng, dữ liệu không hợp lệ, phân quyền và khóa tài khoản", async ({request}) => {
   const email = "qa-"+crypto.randomUUID()+"@example.invalid";
   const user = await create(request,"/api/users",{name:"QA",email});
   try {
@@ -62,7 +62,7 @@ test("USR duplicate email, validation, role and lock lifecycle", async ({request
   } finally { await remove(request,"/api/users/"+user.id); }
 });
 
-test("BOOK API NFR concurrent seat reservation and server price", async ({request}) => {
+test("BOOK API NFR - Kiểm tra đặt ghế đồng thời, giá vé do máy chủ tính và thanh toán", async ({request}) => {
   await fixture(request, async (movie, cinema, show) => {
     const emails = [0,1].map(i=>"qa-"+crypto.randomUUID()+"-"+i+"@example.invalid");
     try {
