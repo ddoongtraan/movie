@@ -78,7 +78,8 @@ jobs:
       - name: Test API reads and promotion lifecycle
         env:
           E2E_BASE_URL: http://127.0.0.1:3000
-        run: pnpm --dir e2e exec playwright test tests/api.spec.ts tests/promotions-api.spec.ts
+          E2E_DISPOSABLE_DB: '1'
+        run: pnpm --dir e2e exec playwright test tests/api.spec.ts tests/promotions-api.spec.ts tests/gap-api.spec.ts
       - name: Collect API logs
         if: always()
         run: docker logs movie-ci > api.log 2>&1 || true
