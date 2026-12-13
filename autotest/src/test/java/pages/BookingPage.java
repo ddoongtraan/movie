@@ -20,9 +20,19 @@ public class BookingPage {
     }
 
     public void selectShowtime(String time) {
-        page.waitForResponse(response -> response.url().contains("/api/showtimes") && response.url().contains("date=" + java.time.LocalDate.now().plusDays(1)) && response.status() == 200,
-            () -> page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(java.util.regex.Pattern.compile("Ngày mai"))).click());
-        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(time).setExact(true)).click();
+        Locator tomorrow = page.getByRole(AriaRole.BUTTON,
+            new Page.GetByRoleOptions().setName(java.util.regex.Pattern.compile("Ngày mai")));
+        assertThat(tomorrow).isVisible(
+            new com.microsoft.playwright.assertions.LocatorAssertions.IsVisibleOptions().setTimeout(15000));
+        String date = java.time.LocalDate.now().plusDays(1).toString();
+        com.microsoft.playwright.Response response = page.waitForResponse(
+            result -> result.url().contains("/api/showtimes") && result.url().contains("date=" + date),
+            new Page.WaitForResponseOptions().setTimeout(30000), () -> tomorrow.click());
+        org.junit.Assert.assertEquals("Showtimes API must succeed for " + date, 200, response.status());
+        Locator showtime = page.getByRole(AriaRole.BUTTON,
+            new Page.GetByRoleOptions().setName(time).setExact(true));
+        assertThat(showtime).isEnabled();
+        showtime.click();
         clearSeats();
     }
 
