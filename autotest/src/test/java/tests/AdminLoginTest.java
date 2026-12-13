@@ -27,8 +27,22 @@ public class AdminLoginTest extends BaseTest {
         page.locator("input[type='password']").first().fill("mat_khau_sai_123");
         page.getByRole(AriaRole.BUTTON,
             new Page.GetByRoleOptions().setName("Đăng nhập").setExact(true)).click();
-        assertThat(page.getByText(java.util.regex.Pattern.compile("Email hoặc mật khẩu|Chưa cấu hình đăng nhập"))).isVisible();
-        assertThat(page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Tổng quan").setExact(true))).hasCount(0);
-        assertThat(page.locator("input[type='password']").first()).isVisible();
+        try {
+            assertThat(page.getByText(java.util.regex.Pattern.compile("Email hoặc mật khẩu|Chưa cấu hình đăng nhập"))).isVisible();
+            assertThat(page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Tổng quan").setExact(true))).hasCount(0);
+            assertThat(page.locator("input[type='password']").first()).isVisible();
+        } catch (RuntimeException | AssertionError failure) {
+            try {
+                java.nio.file.Path evidence = java.nio.file.Paths.get("target", "test-artifacts", "admin-invalid-credentials.png");
+                java.nio.file.Files.createDirectories(evidence.getParent());
+                page.screenshot(new Page.ScreenshotOptions().setPath(evidence).setFullPage(true));
+                System.err.println("Failure screenshot: " + evidence.toAbsolutePath());
+                System.err.println("Actual URL: " + page.url());
+                System.err.println("Actual visible text: " + page.locator("body").innerText());
+            } catch (Exception captureError) {
+                failure.addSuppressed(captureError);
+            }
+            throw failure;
+        }
     }
 }
