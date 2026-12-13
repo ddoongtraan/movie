@@ -27,6 +27,7 @@ public class HomeTest extends BaseTest {
     }
 
     @Test
+    @base.ExcelCase("HOME-01")
     public void home01_pageLoads() {
         openHome();
         assertThat(page).hasTitle(Pattern.compile("VNUA Cinema"));
@@ -34,6 +35,7 @@ public class HomeTest extends BaseTest {
     }
 
     @Test
+    @base.ExcelCase("HOME-05")
     public void home05_filterNowShowing() {
         openHome();
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Đang chiếu")).first().click();
@@ -42,12 +44,14 @@ public class HomeTest extends BaseTest {
     }
 
     @Test
+    @base.ExcelCase("HOME-11")
     public void home11_unknownRouteShows404() {
         page.navigate(BASE_URL + "/duong-dan-khong-ton-tai", new com.microsoft.playwright.Page.NavigateOptions().setWaitUntil(com.microsoft.playwright.options.WaitUntilState.DOMCONTENTLOADED));
         assertThat(page.getByText("404").first()).isVisible();
     }
 
     @Test
+    @base.ExcelCase("SRCH-01")
     public void srch01_searchByExactName() {
         openHome();
         searchBox().fill("Dune");
@@ -56,6 +60,7 @@ public class HomeTest extends BaseTest {
     }
 
     @Test
+    @base.ExcelCase("SRCH-07")
     public void srch07_scriptInputIsNotExecuted() {
         boolean[] dialogShown = {false};
         page.onDialog(d -> { dialogShown[0] = true; d.dismiss(); });

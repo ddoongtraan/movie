@@ -22,6 +22,7 @@ public class AdminAreaTest extends BaseTest {
     }
 
     @Test
+    @base.ExcelCase("DASH-01")
     public void dash01_fourSummaryCards() {
         for (String card : new String[] {"Vé hôm nay", "Doanh thu", "Phim đang chiếu", "Người dùng"}) {
             assertThat(page.getByText(card).first()).isVisible();
@@ -29,6 +30,7 @@ public class AdminAreaTest extends BaseTest {
     }
 
     @Test
+    @base.ExcelCase("MOV-01")
     public void mov01_movieListShowsSeedMovies() {
         page.getByRole(AriaRole.BUTTON,
             new Page.GetByRoleOptions().setName("Phim").setExact(true)).first().click();

@@ -1,6 +1,6 @@
 # Java automation for VNUA Cinema
 
-Java 21, Maven, Playwright 1.49 and JUnit 4. Contains 20 UI/API tests. Import this folder as an Existing Maven Project in Eclipse.
+Java 21, Maven, Playwright 1.49 and JUnit 4. Contains 20 core tests and 82 additional Excel-mapped tests (102 coded cases). See HUONG_DAN_ECLIPSE.md and TESTCASE_MAPPING.csv for prerequisites and cases not yet automated. Import this folder as an Existing Maven Project in Eclipse.
 
 ## Run on Windows
 

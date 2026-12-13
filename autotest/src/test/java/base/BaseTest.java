@@ -16,6 +16,9 @@ import com.microsoft.playwright.Playwright;
 
 public class BaseTest {
 
+    @org.junit.Rule
+    public final ExcelResultWatcher excelResults = new ExcelResultWatcher();
+
     public static final String BASE_URL = System.getProperty("base.url", "https://movie.pfxsoft.com.vn");
     public static final boolean HEADLESS = Boolean.parseBoolean(System.getProperty("headless", "false"));
     public static final Path AUTH_FILE = Paths.get("auth.json");
@@ -29,7 +32,8 @@ public class BaseTest {
     public static void launchBrowser() {
         playwright = Playwright.create();
         browser = playwright.chromium().launch(
-            new BrowserType.LaunchOptions().setHeadless(HEADLESS).setSlowMo(200));
+            new BrowserType.LaunchOptions().setHeadless(HEADLESS)
+                .setSlowMo(Double.parseDouble(System.getProperty("slow.mo", "200"))));
     }
 
     @Before

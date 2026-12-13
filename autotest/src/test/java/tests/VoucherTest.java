@@ -38,6 +38,7 @@ public class VoucherTest extends BaseTest {
     }
 
     @Test
+    @base.ExcelCase("VCH-01")
     public void vch01_percentVoucherOnOneSeat() {
         Map<String, Object> fixture = createPromotion("PERCENT", 20, 1);
         try {
@@ -52,6 +53,7 @@ public class VoucherTest extends BaseTest {
     }
 
     @Test
+    @base.ExcelCase("VCH-04")
     public void vch04_amountVoucherRejectedForOneSeat() {
         Map<String, Object> fixture = createPromotion("AMOUNT", 30000, 2);
         try {

@@ -13,6 +13,7 @@ import base.BaseTest;
 public class AdminLoginTest extends BaseTest {
 
     @Test
+    @base.ExcelCase("AUTHA-01")
     public void autha01_adminRequiresLogin() {
         page.navigate(AdminSession.ADMIN_URL, new com.microsoft.playwright.Page.NavigateOptions().setWaitUntil(com.microsoft.playwright.options.WaitUntilState.DOMCONTENTLOADED));
         assertThat(page.locator("input[type='password']").first()).isVisible();
@@ -21,6 +22,7 @@ public class AdminLoginTest extends BaseTest {
     }
 
     @Test
+    @base.ExcelCase("AUTHA-08")
     public void autha08_fakeCredentialsMustBeRejected() {
         page.navigate(AdminSession.ADMIN_URL, new com.microsoft.playwright.Page.NavigateOptions().setWaitUntil(com.microsoft.playwright.options.WaitUntilState.DOMCONTENTLOADED));
         page.getByLabel("Email", new Page.GetByLabelOptions().setExact(true)).fill("khongtontai@example.com");

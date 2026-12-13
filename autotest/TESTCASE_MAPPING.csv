@@ -1,0 +1,173 @@
+﻿ID Excel,Sheet,Dòng Excel,Tên ca,Tình trạng code,Lớp Java,Hàm Java,Phạm vi
+HOME-01,TC_HOME,11,Trang chủ tải thành công,Có code,HomeTest,home01_pageLoads,Full
+HOME-02,TC_HOME,12,Hiển thị đúng thẻ thông tin phim,Có code,HomeExcelTest,HOME_02_movieCardDetails,Full
+HOME-03,TC_HOME,13,Nút Chọn suất chiếu trên phim đang chiếu,Có code,HomeExcelTest,HOME_03_bookNowShowingMovie,Full
+HOME-04,TC_HOME,14,Lọc tab Tất cả,Có code,HomeExcelTest,HOME_04_allSeedMovies,Full
+HOME-05,TC_HOME,15,Lọc phim đang chiếu,Có code,HomeTest,home05_filterNowShowing,Full
+HOME-06,TC_HOME,16,Lọc tab Sắp chiếu,Có code,HomeExcelTest,HOME_06_comingSoonFilter,Full
+HOME-07,TC_HOME,17,Hiển thị khu vực lịch chiếu nhanh 7 ngày,Có code,HomeExcelTest,HOME_07_sevenDayCinemaSchedule,Full
+HOME-08,TC_HOME,18,Chuyển đổi rạp ở lịch chiếu trang chủ,Có code,HomeExcelTest,HOME_08_changeCinemaInHomeSchedule,Full
+HOME-09,TC_HOME,19,Hiển thị danh sách khuyến mại đang chạy,Có code,HomeExcelTest,HOME_09_seedActivePromotions,Full
+HOME-10,TC_HOME,20,Điều hướng nút Đăng nhập trên header,Có code,HomeExcelTest,HOME_10_customerLoginFromHeader,Full
+HOME-11,TC_HOME,21,Hiển thị 404 cho đường dẫn không tồn tại,Có code,HomeTest,home11_unknownRouteShows404,Full
+HOME-12,TC_HOME,22,Hiển thị đáp ứng (Responsive),Có code,HomeExcelTest,HOME_12_mobileSingleColumn,Full
+SRCH-01,TC_SRCH,11,Tìm phim bằng từ khóa Dune,Có code,HomeTest,srch01_searchByExactName,Full
+SRCH-02,TC_SRCH,12,Tìm kiếm không phân biệt hoa/thường,Có code,SearchExcelTest,SRCH_02_caseInsensitive,Full
+SRCH-03,TC_SRCH,13,Tìm kiếm theo thể loại phim,Có code,SearchExcelTest,SRCH_03_searchByGenre,Full
+SRCH-04,TC_SRCH,14,Tìm kiếm với từ khóa không khớp,Có code,SearchExcelTest,SRCH_04_unmatchedKeyword,Full
+SRCH-05,TC_SRCH,15,Xóa từ khóa tìm kiếm khôi phục danh sách,Có code,SearchExcelTest,SRCH_05_clearRestoresMovies,Full
+SRCH-06,TC_SRCH,16,Kết hợp từ khóa tìm kiếm và bộ lọc trạng thái,Có code,SearchExcelTest,SRCH_06_combineSearchAndStatus,Full
+SRCH-07,TC_SRCH,17,Không thực thi script trong ô tìm kiếm,Có code,HomeTest,srch07_scriptInputIsNotExecuted,Full
+TRL-01,TC_TRL,11,Mở modal trailer phim nổi bật,Có code,TrailerExcelTest,TRL_01_openFeaturedTrailer,Full
+TRL-02,TC_TRL,12,Đóng modal trailer bằng nút đóng,Có code,TrailerExcelTest,TRL_02_closeByButton,Close button; Escape is not covered
+TRL-03,TC_TRL,13,Đóng modal trailer khi nhấn vùng nền tối,Có code,TrailerExcelTest,TRL_03_closeByBackdrop,Full
+TRL-04,TC_TRL,14,Phim chưa có tệp trailer,Có code,TrailerExcelTest,TRL_04_missingTrailerMessage,Full
+TRL-05,TC_TRL,15,Phát trailer tệp MP4 đã tải lên từ Admin,Có code,TrailerExcelTest,TRL_05_uploadedMp4Loads,Full
+BOOK-01,TC_BOOK,11,Mở đặt vé từ trang chủ,Có code,BookingTest,book01_openBookingFromHome,Full
+BOOK-02,TC_BOOK,12,Hiển thị 7 ngày chiếu tính từ hôm nay,Có code,BookingExcelTest,BOOK_02_sevenConsecutiveDays,Full
+BOOK-03,TC_BOOK,13,Hiển thị 5 khung giờ chiếu mặc định,Có code,BookingExcelTest,BOOK_03_fiveDefaultTimes,Full
+BOOK-04,TC_BOOK,14,Tự động khởi tạo suất chiếu nếu chưa có trong DB,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+BOOK-05,TC_BOOK,15,Hiển thị sơ đồ 64 ghế (A1–H8),Có code,BookingExcelTest,BOOK_05_sixtyFourSeatLabels,Full
+BOOK-06,TC_BOOK,16,Chọn 1 ghế trống và tính tiền 95.000đ,Có code,BookingExcelTest,BOOK_06_oneFreeSeatCosts95000,Full
+BOOK-07,TC_BOOK,17,Chọn 4 ghế và kiểm tra tổng 380.000đ,Có code,BookingTest,book07_fourSeatsTotal380000,Full
+BOOK-08,TC_BOOK,18,Bỏ chọn ghế đang chọn,Có code,BookingExcelTest,BOOK_08_deselectSeat,Full
+BOOK-09,TC_BOOK,19,Không cho phép chọn ghế đã bán,Có code,BookingExcelTest,BOOK_09_soldSeatsCannotBeSelected,Full
+BOOK-10,TC_BOOK,20,Vô hiệu hóa thanh toán khi không chọn ghế,Có code,BookingTest,book10_continueDisabledWithoutSeat,Full
+BOOK-11,TC_BOOK,21,Đổi giờ chiếu làm mới sơ đồ ghế,Có code,BookingExcelTest,BOOK_11_changingTimeClearsSelection,Full
+BOOK-12,TC_BOOK,22,Đổi ngày chiếu làm mới giờ và ghế,Có code,BookingExcelTest,BOOK_12_changingDateReloadsShowtimes,Full
+BOOK-13,TC_BOOK,23,Ẩn hoặc khóa các suất chiếu đã qua giờ,Có code,BookingExcelTest,BOOK_13_pastTimesDisabled,Full
+BOOK-14,TC_BOOK,24,Chọn rạp chiếu trên trang đặt vé,Có code,BookingExcelTest,BOOK_14_changeCinemaOnBookingPage,Full
+BOOK-15,TC_BOOK,25,Đặt toàn bộ 64 ghế trống của một phòng,Có code,BookingExcelTest,BOOK_15_selectAllFreeSeats,Full
+BOOK-16,TC_BOOK,26,Xử lý tranh chấp khi 2 người cùng đặt 1 ghế,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+BOOK-17,TC_BOOK,27,Nút Quay lại khám phá từ trang đặt vé,Có code,BookingExcelTest,BOOK_17_backToExplore,Full
+BOOK-18,TC_BOOK,28,Thông báo phim không tồn tại,Có code,BookingTest,book18_unknownMovieShowsNotFound,Full
+VCH-01,TC_VCH,11,Áp dụng voucher giảm 20% cho một ghế,Có code,VoucherTest,vch01_percentVoucherOnOneSeat,Full
+VCH-02,TC_VCH,12,Áp dụng voucher giảm 30.000đ (GIAM30K) đủ điều kiện,Có code,VoucherExcelTest,VCH_02_amountDiscountWithTwoSeats,Full
+VCH-03,TC_VCH,13,Nhấn chọn nhanh thẻ gợi ý voucher trên giao diện,Có code,VoucherExcelTest,VCH_03_quickSuggestionAppliesVoucher,Full
+VCH-04,TC_VCH,14,Từ chối voucher chưa đủ hai ghế,Có code,VoucherTest,vch04_amountVoucherRejectedForOneSeat,Full
+VCH-05,TC_VCH,15,Từ chối mã voucher không tồn tại,Có code,VoucherExcelTest,VCH_05_unknownVoucherReturns404,Full
+VCH-06,TC_VCH,16,Từ chối mã voucher rỗng,Có code,VoucherExcelTest,VCH_06_emptyVoucherRejected,Full
+VCH-07,TC_VCH,17,Từ chối voucher của chương trình đã kết thúc,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+VCH-08,TC_VCH,18,Từ chối voucher của chương trình đang tạm dừng,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+VCH-09,TC_VCH,19,Từ chối voucher đã được sử dụng (USED),Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+VCH-10,TC_VCH,20,Voucher không phân biệt chữ hoa/thường,Có code,VoucherExcelTest,VCH_10_lowercaseCode,Full
+VCH-11,TC_VCH,21,Gỡ bỏ voucher đã áp dụng,Có code,VoucherExcelTest,VCH_11_removeVoucher,Full
+VCH-12,TC_VCH,22,Giảm giá không làm tổng tiền bị âm,Có code,VoucherExcelTest,VCH_12_discountCannotMakeTotalNegative,Full
+PAY-01,TC_PAY,11,Mở modal xác nhận thông tin trước thanh toán,Có code,PaymentExcelTest,PAY_01_openInformationDialog,Full
+PAY-02,TC_PAY,12,Kiểm tra hợp lệ họ tên và email nhận vé,Có code,PaymentExcelTest,PAY_02_invalidCustomerInformation,Full
+PAY-03,TC_PAY,13,Chuyển sang màn hình thanh toán mã QR NAPAS,Có code,PaymentExcelTest,PAY_03_openQrDialogWithoutPaying,Full
+PAY-04,TC_PAY,14,Số tiền trên màn hình QR khớp tổng sau giảm giá,Có code,PaymentExcelTest,PAY_04_qrAmountAfterDiscount,Full
+PAY-05,TC_PAY,15,Xác nhận thanh toán thành công và cấp mã vé,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PAY-06,TC_PAY,16,Đơn vé xuất hiện ngay trong trang Quản trị,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PAY-07,TC_PAY,17,Đóng modal QR giữa chừng chưa thanh toán,Có code,PaymentExcelTest,PAY_07_closeQrBeforePayment,Full
+PAY-08,TC_PAY,18,Xác thực giao dịch chuyển khoản thực tế trước khi cấp vé,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PAY-09,TC_PAY,19,Chống thanh toán lặp hai lần cho cùng một đơn vé,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PAY-10,TC_PAY,20,Nút Về trang chủ sau khi nhận vé điện tử,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+AUTHA-01,TC_AUTHA,11,Yêu cầu đăng nhập khi truy cập admin,Có code,AdminLoginTest,autha01_adminRequiresLogin,Full
+AUTHA-02,TC_AUTHA,12,Đăng nhập Admin hợp lệ qua Google,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+AUTHA-03,TC_AUTHA,13,Từ chối tài khoản CUSTOMER đăng nhập Admin,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+AUTHA-04,TC_AUTHA,14,Từ chối tài khoản Google lạ chưa có trong DB,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+AUTHA-05,TC_AUTHA,15,Từ chối tài khoản Admin có trạng thái LOCKED,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+AUTHA-06,TC_AUTHA,16,Đăng xuất khỏi trang quản trị,Có code,AdminAuthExcelTest,AUTHA_06_logout,Full
+AUTHA-07,TC_AUTHA,17,Kiểm tra giao diện màn hình đăng nhập Admin,Có code,AdminAuthExcelTest,AUTHA_07_loginScreenElements,Full
+AUTHA-08,TC_AUTHA,18,Từ chối thông tin admin không hợp lệ,Có code,AdminLoginTest,autha08_fakeCredentialsMustBeRejected,Full
+DASH-01,TC_DASH,11,Kiểm tra bốn thẻ tổng quan admin,Có code,AdminAreaTest,dash01_fourSummaryCards,Full
+DASH-02,TC_DASH,12,Doanh thu chỉ cộng các đơn PAID,Có code,DashboardExcelTest,DASH_02_revenueCountsOnlyPaidBookings,Full
+DASH-03,TC_DASH,13,Cập nhật số liệu sau khi phát sinh đơn vé mới,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+DASH-04,TC_DASH,14,Hiển thị biểu đồ Doanh thu 7 ngày,Có code,DashboardExcelTest,DASH_04_sevenDayRevenueChart,Full
+DASH-05,TC_DASH,15,Khối Truy cập nhanh điều hướng đúng,Có code,DashboardExcelTest,DASH_05_quickNavigation,Full
+DASH-06,TC_DASH,16,Đếm chính xác số lượng phim đang chiếu,Có code,DashboardExcelTest,DASH_06_seedShowingMovieCount,Full
+MOV-01,TC_MOV,11,Kiểm tra phim khởi tạo trong admin,Có code,AdminAreaTest,mov01_movieListShowsSeedMovies,Full
+MOV-02,TC_MOV,12,Mở form thêm phim mới,Có code,MovieExcelTest,MOV_02_openNewMovieFormWithoutSaving,Full
+MOV-03,TC_MOV,13,Thêm phim mới thành công,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+MOV-04,TC_MOV,14,Chặn lưu khi bỏ trống tên phim,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+MOV-05,TC_MOV,15,Chỉnh sửa thông tin phim đã có,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+MOV-06,TC_MOV,16,Xóa phim kiểm thử (Cascade lịch chiếu),Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+MOV-07,TC_MOV,17,Kiểm tra định dạng điểm đánh giá (Rating),Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+MOV-08,TC_MOV,18,Kiểm tra thời lượng phim bằng 0 hoặc số âm,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+MOV-09,TC_MOV,19,Xác nhận xóa dữ liệu liên quan (ON DELETE CASCADE),Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+MOV-10,TC_MOV,20,Upload trailer định dạng .mp4 hợp lệ (<= 200MB),Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+MOV-11,TC_MOV,21,"Từ chối tệp trailer sai định dạng (.pdf, .exe)",Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+MOV-12,TC_MOV,22,Gỡ bỏ trailer của phim,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+MOV-13,TC_MOV,23,Đánh dấu phim nổi bật (featured),Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+MOV-14,TC_MOV,24,Khôi phục dữ liệu phim gốc sau kiểm thử,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+SHOW-01,TC_SHOW,11,Xem danh sách lịch chiếu,Có code,ShowtimeExcelTest,SHOW_01_seedScheduleList,Full
+SHOW-02,TC_SHOW,12,Hiển thị số ghế đã bán trên tổng số ghế,Có code,ShowtimeExcelTest,SHOW_02_soldAndTotalSeatCount,Full
+SHOW-03,TC_SHOW,13,Lọc lịch chiếu theo phim,Có code,ShowtimeExcelTest,SHOW_03_filterByMovie,Full
+SHOW-04,TC_SHOW,14,Lọc lịch chiếu theo rạp,Có code,ShowtimeExcelTest,SHOW_04_filterByCinema,Full
+SHOW-05,TC_SHOW,15,Lọc lịch chiếu theo ngày,Có code,ShowtimeExcelTest,SHOW_05_filterByDate,Full
+SHOW-06,TC_SHOW,16,Thêm suất chiếu mới hợp lệ,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+SHOW-07,TC_SHOW,17,Chặn thêm suất chiếu trùng phòng và giờ,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+SHOW-08,TC_SHOW,18,Sửa giờ chiếu của suất chiếu,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+SHOW-09,TC_SHOW,19,Sửa giá vé của suất chiếu,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+SHOW-10,TC_SHOW,20,Xóa suất chiếu test,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+CIN-01,TC_CIN,11,Xem danh sách rạp chiếu,Có code,CinemaExcelTest,CIN_01_seedCinemas,Full
+CIN-02,TC_CIN,12,Hiển thị địa chỉ và số phòng của rạp,Có code,CinemaExcelTest,CIN_02_addressesAndRooms,Full
+CIN-03,TC_CIN,13,Hiển thị trạng thái hoạt động của rạp,Có code,CinemaExcelTest,CIN_03_cinemaStatuses,Full
+CIN-04,TC_CIN,14,Thêm rạp chiếu test,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+CIN-05,TC_CIN,15,Cập nhật số phòng của rạp test,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+CIN-06,TC_CIN,16,Đổi trạng thái rạp sang bảo trì,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+CIN-07,TC_CIN,17,Rạp bảo trì không mở bán vé,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+CIN-08,TC_CIN,18,Xóa rạp chiếu test,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+USR-01,TC_USR,11,Xem danh sách người dùng,Có code,UserExcelTest,USR_01_seedUsersAndColumns,Full
+USR-02,TC_USR,12,Hiển thị vai trò và số vé của người dùng,Có code,UserExcelTest,USR_02_rolesAndTicketCounts,Full
+USR-03,TC_USR,13,Thêm người dùng mới,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+USR-04,TC_USR,14,Chặn thêm người dùng trùng email,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+USR-05,TC_USR,15,Đổi vai trò Khách hàng sang Quản trị,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+USR-06,TC_USR,16,Đổi vai trò Quản trị về Khách hàng,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+USR-07,TC_USR,17,Khóa tài khoản người dùng,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+USR-08,TC_USR,18,Mở khóa tài khoản người dùng,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+USR-09,TC_USR,19,Xóa người dùng test,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+ADBK-01,TC_ADBK,11,Xem danh sách đơn vé,Có code,AdminBookingExcelTest,ADBK_01_seedBookingsAndColumns,Full
+ADBK-02,TC_ADBK,12,"Hiển thị mã vé, phim, ghế và khách hàng",Có code,AdminBookingExcelTest,ADBK_02_bookingDetailsMatchApi,Full
+ADBK-03,TC_ADBK,13,Hiển thị trạng thái và số tiền đơn có voucher,Có code,AdminBookingExcelTest,ADBK_03_paidDiscountedBooking,Full
+ADBK-04,TC_ADBK,14,Lọc đơn vé theo trạng thái,Có code,AdminBookingExcelTest,ADBK_04_filterPaidBookings,Full
+ADBK-05,TC_ADBK,15,Cập nhật trạng thái đơn vé,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+ADBK-06,TC_ADBK,16,Hủy đơn vé giải phóng ghế,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+ADBK-07,TC_ADBK,17,Xóa đơn vé test,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PROMO-01,TC_PROMO,11,Xem danh sách chương trình khuyến mại,Có code,PromotionExcelTest,PROMO_01_seedProgramsAndSummary,Full
+PROMO-02,TC_PROMO,12,"Hiển thị ưu đãi, số lượng và thời hạn",Có code,PromotionExcelTest,PROMO_02_discountQuantityDatesAndStatus,Full
+PROMO-03,TC_PROMO,13,Tạo chương trình giảm theo phần trăm,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PROMO-04,TC_PROMO,14,Tạo chương trình giảm số tiền cố định (AMOUNT),Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PROMO-05,TC_PROMO,15,Cấp phát voucher theo số lượng của chương trình,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PROMO-06,TC_PROMO,16,Giới hạn tối đa 500 voucher mỗi chương trình,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PROMO-07,TC_PROMO,17,Xem danh sách mã voucher,Có code,PromotionExcelTest,PROMO_07_viewVoucherListWithoutEditing,Full
+PROMO-08,TC_PROMO,18,Vô hiệu hóa một mã voucher,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PROMO-09,TC_PROMO,19,Kích hoạt lại mã voucher,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PROMO-10,TC_PROMO,20,Chặn đổi trạng thái mã voucher đã sử dụng (USED),Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PROMO-11,TC_PROMO,21,Chặn đổi trạng thái mã voucher đang giữ (RESERVED),Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PROMO-12,TC_PROMO,22,Sửa tên và mô tả chương trình,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PROMO-13,TC_PROMO,23,Sửa thời gian áp dụng chương trình,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PROMO-14,TC_PROMO,24,Tăng số lượng voucher của chương trình,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PROMO-15,TC_PROMO,25,Xóa chương trình chưa có mã được dùng,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PROMO-16,TC_PROMO,26,Giảm tổng số lượng voucher thấp hơn số mã đã phát/dùng,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PROMO-17,TC_PROMO,27,Chặn xóa chương trình đã có voucher được sử dụng,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+PROMO-18,TC_PROMO,28,Dọn dẹp dữ liệu chương trình test,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+API-01,TC_API,11,Kiểm tra API ping,Có code,ApiTest,api01_ping,Full
+API-02,TC_API,12,Kiểm tra API health,Có code,ApiTest,api02_health,Full
+API-03,TC_API,13,Kiểm tra danh sách phim từ API,Có code,ApiTest,api03_listMovies,Full
+API-04,TC_API,14,Lấy danh sách phim nổi bật,Có code,ApiExcelTest,API_04_featuredMovie,Full
+API-05,TC_API,15,Kiểm tra API chi tiết phim không tồn tại,Có code,ApiTest,api05_unknownMovieReturns404,Full
+API-06,TC_API,16,Tạo đơn đặt vé hợp lệ,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+API-07,TC_API,17,Đặt trùng ghế đã có người giữ/mua,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+API-08,TC_API,18,Thanh toán đơn vé hợp lệ,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+API-09,TC_API,19,Xem trước giảm giá voucher hợp lệ,Có code,ApiExcelTest,API_09_quotePercentVoucher,Full
+API-10,TC_API,20,Xem trước voucher không đủ số ghế,Có code,ApiExcelTest,API_10_tooFewSeatsForVoucher,Full
+API-11,TC_API,21,Kiểm tra validation Zod khi gửi dữ liệu sai kiểu,Có code,ApiExcelTest,API_11_invalidPayloadTypes,Invalid voucher-preview payload; no persistent writes
+API-12,TC_API,22,Đổi trạng thái voucher đã sử dụng,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+API-13,TC_API,23,Cấp phát vượt quá 500 voucher/chương trình,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+API-14,TC_API,24,Kiểm tra thống kê dashboard qua API,Có code,ApiTest,api14_dashboardStats,Full
+SEC-01,TC_SEC,11,Bảo vệ các API ghi/quản trị khi thiếu token xác thực,Có code,SecurityExcelTest,SEC_01_anonymousManagementWritesRejected,Full
+SEC-02,TC_SEC,12,Chống vượt qua màn hình đăng nhập Admin phía client,Có code,SecurityExcelTest,SEC_02_serverValidatesAdminLogin,Full
+SEC-03,TC_SEC,13,Chống chèn mã độc XSS tại ô tìm kiếm và form,Có code,SecurityExcelTest,SEC_03_xssInputsDoNotExecute,Search and customer-name fields; bounded dialog observation
+SEC-04,TC_SEC,14,Chống SQL Injection qua tham số truy vấn,Có code,SecurityExcelTest,SEC_04_sqlInjectionDoesNotLeakDatabaseErrors,Black-box malformed movie ID and query; database query implementation is not inspected
+SEC-05,TC_SEC,15,Giới hạn loại tệp tải lên trailer,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+SEC-06,TC_SEC,16,Không lưu thông tin nhạy cảm thẻ ngân hàng,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
+NFR-01,TC_NFR,11,Thời gian tải trang chủ,Có code,NonFunctionalExcelTest,NFR_01_fullPageLoadUnderThreeSeconds,Full
+NFR-02,TC_NFR,12,Thời gian phản hồi API danh sách phim và ghế,Có code,NonFunctionalExcelTest,NFR_02_catalogApiUnder500Milliseconds,Full
+NFR-03,TC_NFR,13,Tương thích trình duyệt Chromium (Desktop Chrome),Có code,NonFunctionalExcelTest,NFR_03_chromiumSmoke,"Chromium smoke: catalog, search, booking and seat total; not the entire functional suite"
+NFR-04,TC_NFR,14,Tương thích trình duyệt Firefox (Desktop Firefox),Có code,NonFunctionalExcelTest,NFR_04_firefoxSmoke,"Firefox smoke: catalog, search, booking and seat total; not the entire functional suite"
+NFR-05,TC_NFR,15,Tương thích trình duyệt WebKit (Desktop Safari),Có code,NonFunctionalExcelTest,NFR_05_webkitSmoke,"WebKit smoke: catalog, search, booking and seat total; not the entire functional suite"
+NFR-06,TC_NFR,16,Hiển thị trên kích thước màn hình máy tính bảng (768x1024),Có code,NonFunctionalExcelTest,NFR_06_tabletLayout,Full
+NFR-07,TC_NFR,17,Hiển thị trên kích thước màn hình điện thoại (375x812),Có code,NonFunctionalExcelTest,NFR_07_mobileBookingAndQrFit,Full
+NFR-08,TC_NFR,18,Xử lý đồng thời nhiều yêu cầu đặt vé,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
