@@ -10,6 +10,8 @@ services:
       DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in the server .env}
       CORS_ORIGIN: ${CORS_ORIGIN:?Set CORS_ORIGIN in the server .env}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
     volumes:
       - uploads:/app/uploads
     networks:
