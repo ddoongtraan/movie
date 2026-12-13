@@ -14,6 +14,8 @@
         <base.url>https://movie.pfxsoft.com.vn</base.url>
         <api.url>https://movie-api.pfxsoft.com.vn</api.url>
         <headless>true</headless>
+        <report.input>${project.build.directory}/surefire-reports</report.input>
+        <report.output>${project.build.directory}/site</report.output>
     </properties>
 
     <dependencies>
@@ -38,6 +40,19 @@
 
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-report-plugin</artifactId>
+                <version>3.5.5</version>
+                <configuration>
+                    <reportsDirectories>
+                        <reportsDirectory>${report.input}</reportsDirectory>
+                    </reportsDirectories>
+                    <outputDirectory>${report.output}</outputDirectory>
+                    <outputName>surefire-report</outputName>
+                    <linkXRef>false</linkXRef>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
