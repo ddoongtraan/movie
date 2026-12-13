@@ -16,7 +16,7 @@ import base.BaseTest;
 public class HomeTest extends BaseTest {
 
     private void openHome() {
-        page.navigate(BASE_URL);
+        page.navigate(BASE_URL, new com.microsoft.playwright.Page.NavigateOptions().setWaitUntil(com.microsoft.playwright.options.WaitUntilState.DOMCONTENTLOADED));
         assertThat(page.getByTestId("movie-card").first()).isVisible(
             new com.microsoft.playwright.assertions.LocatorAssertions.IsVisibleOptions().setTimeout(15000));
     }
@@ -43,7 +43,7 @@ public class HomeTest extends BaseTest {
 
     @Test
     public void home11_unknownRouteShows404() {
-        page.navigate(BASE_URL + "/duong-dan-khong-ton-tai");
+        page.navigate(BASE_URL + "/duong-dan-khong-ton-tai", new com.microsoft.playwright.Page.NavigateOptions().setWaitUntil(com.microsoft.playwright.options.WaitUntilState.DOMCONTENTLOADED));
         assertThat(page.getByText("404").first()).isVisible();
     }
 

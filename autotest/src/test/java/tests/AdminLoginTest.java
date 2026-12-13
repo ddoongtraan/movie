@@ -14,7 +14,7 @@ public class AdminLoginTest extends BaseTest {
 
     @Test
     public void autha01_adminRequiresLogin() {
-        page.navigate(AdminSession.ADMIN_URL);
+        page.navigate(AdminSession.ADMIN_URL, new com.microsoft.playwright.Page.NavigateOptions().setWaitUntil(com.microsoft.playwright.options.WaitUntilState.DOMCONTENTLOADED));
         assertThat(page.locator("input[type='password']").first()).isVisible();
         assertThat(page.getByRole(AriaRole.BUTTON,
             new Page.GetByRoleOptions().setName("Đăng nhập").setExact(true))).isVisible();
@@ -22,7 +22,7 @@ public class AdminLoginTest extends BaseTest {
 
     @Test
     public void autha08_fakeCredentialsMustBeRejected() {
-        page.navigate(AdminSession.ADMIN_URL);
+        page.navigate(AdminSession.ADMIN_URL, new com.microsoft.playwright.Page.NavigateOptions().setWaitUntil(com.microsoft.playwright.options.WaitUntilState.DOMCONTENTLOADED));
         page.getByLabel("Email", new Page.GetByLabelOptions().setExact(true)).fill("khongtontai@example.com");
         page.locator("input[type='password']").first().fill("mat_khau_sai_123");
         page.getByRole(AriaRole.BUTTON,

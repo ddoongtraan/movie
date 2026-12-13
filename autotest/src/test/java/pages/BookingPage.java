@@ -16,7 +16,7 @@ public class BookingPage {
     }
 
     public void gotoMovie(String movieId) {
-        page.navigate(BaseTest.BASE_URL + "/booking/" + movieId);
+        page.navigate(BaseTest.BASE_URL + "/booking/" + movieId, new com.microsoft.playwright.Page.NavigateOptions().setWaitUntil(com.microsoft.playwright.options.WaitUntilState.DOMCONTENTLOADED));
     }
 
     public void selectShowtime(String time) {

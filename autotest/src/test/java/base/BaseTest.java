@@ -36,6 +36,7 @@ public class BaseTest {
     public void createContext() {
         context = browser.newContext();
         context.setDefaultTimeout(10000);
+        context.setDefaultNavigationTimeout(30000);
         page = context.newPage();
     }
 

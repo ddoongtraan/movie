@@ -13,7 +13,7 @@ public class BookingTest extends BaseTest {
 
     @Test
     public void book01_openBookingFromHome() {
-        page.navigate(BASE_URL);
+        page.navigate(BASE_URL, new com.microsoft.playwright.Page.NavigateOptions().setWaitUntil(com.microsoft.playwright.options.WaitUntilState.DOMCONTENTLOADED));
         page.getByText("Chọn suất chiếu").first().click();
         assertThat(page).hasURL(Pattern.compile(".*/booking/dune-part-two"));
     }
@@ -37,7 +37,7 @@ public class BookingTest extends BaseTest {
 
     @Test
     public void book18_unknownMovieShowsNotFound() {
-        page.navigate(BASE_URL + "/booking/phim-khong-ton-tai");
+        page.navigate(BASE_URL + "/booking/phim-khong-ton-tai", new com.microsoft.playwright.Page.NavigateOptions().setWaitUntil(com.microsoft.playwright.options.WaitUntilState.DOMCONTENTLOADED));
         assertThat(page.getByText(Pattern.compile("không tìm thấy", Pattern.CASE_INSENSITIVE)).first())
             .isVisible(new com.microsoft.playwright.assertions.LocatorAssertions.IsVisibleOptions().setTimeout(15000));
     }

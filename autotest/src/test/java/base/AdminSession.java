@@ -18,11 +18,12 @@ public class AdminSession {
         Browser.NewContextOptions options = new Browser.NewContextOptions();
         BrowserContext ctx = browser.newContext(options);
         ctx.setDefaultTimeout(10000);
+        ctx.setDefaultNavigationTimeout(30000);
         return ctx;
     }
 
     public static void ensureLoggedIn(Page page, BrowserContext ctx) {
-        page.navigate(ADMIN_URL);
+        page.navigate(ADMIN_URL, new com.microsoft.playwright.Page.NavigateOptions().setWaitUntil(com.microsoft.playwright.options.WaitUntilState.DOMCONTENTLOADED));
         Locator password = page.locator("input[type='password']").first();
         try {
             password.waitFor(new Locator.WaitForOptions().setTimeout(3000));
