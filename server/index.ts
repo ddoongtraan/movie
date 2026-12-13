@@ -46,7 +46,7 @@ import { uploadTrailer } from "./lib/upload";
 import { uploadsDir, trailersDir } from "./lib/paths";
 import { getDatabaseInfo, getPool, initDatabase } from "./lib/db";
 import { store } from "./lib/store";
-import { getGoogleConfig, loginWithGoogle } from "./routes/auth";
+import { getGoogleConfig, loginWithGoogle, loginWithPassword } from "./routes/auth";
 
 export function createServer() {
   fs.mkdirSync(trailersDir, { recursive: true });
@@ -95,6 +95,7 @@ export function createServer() {
   app.get("/api/demo", handleDemo);
   app.get("/api/auth/google/config", getGoogleConfig);
   app.post("/api/auth/google", loginWithGoogle);
+  app.post("/api/auth/admin/login", loginWithPassword);
   app.get("/api/stats", getStats);
 
   app.get("/api/movies", listMovies);

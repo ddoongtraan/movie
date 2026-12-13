@@ -6,7 +6,7 @@ import { DEFAULT_CINEMA_ID, SEAT_PRICE, SHOWTIME_HOURS } from "@shared/api";
 import { formatDiscount } from "@shared/discount";
 import { GoogleSignInButton } from "@/components/google-sign-in";
 import { cinemaApi, formatLocalDate } from "@/lib/cinema";
-import { mediaUrl } from "@/lib/api";
+import { ApiError, mediaUrl } from "@/lib/api";
 
 const rows = ["A", "B", "C", "D", "E", "F", "G", "H"];
 const makeDays = () => Array.from({ length: 7 }, (_, index) => {
@@ -42,6 +42,7 @@ export default function Booking() {
   const movieQuery = useQuery({
     queryKey: ["movie", movieId],
     queryFn: () => cinemaApi.movie(movieId),
+    retry: (attempt, error) => !(error instanceof ApiError && error.status === 404) && attempt < 2,
   });
   const cinemasQuery = useQuery({ queryKey: ["cinemas"], queryFn: cinemaApi.cinemas });
   const showtimesQuery = useQuery({
@@ -167,9 +168,9 @@ export default function Booking() {
             </section>
             <aside className="h-fit rounded-3xl bg-[#e6ff54] p-6 text-black lg:sticky lg:top-6"><p className="text-xs font-bold uppercase tracking-[0.18em] text-black/50">Thông tin vé</p><h2 className="mt-3 text-2xl font-black tracking-[-0.05em]">Tóm tắt đặt vé</h2><div className="my-6 space-y-4 border-y border-black/10 py-5 text-sm"><div className="flex justify-between"><span className="text-black/60">Rạp</span><b>{cinema?.name || "VNUA Cinema Landmark 81"}</b></div><div className="flex justify-between"><span className="text-black/60">Suất chiếu</span><b>{days[dayIndex].short} · {selectedTime}</b></div><div className="flex justify-between"><span className="text-black/60">Ghế đã chọn</span><b>{selected.length ? selected.join(", ") : "Chưa chọn"}</b></div></div><VoucherBox draft={voucherDraft} setDraft={setVoucherDraft} appliedName={preview?.promotionName} error={voucherError || previewError} offers={promotionsQuery.data ?? []} onApply={handleApplyVoucher} onClear={() => { setVoucherCode(""); setVoucherDraft(""); setVoucherError(""); }} /><div className="mt-5 space-y-2 text-sm">{discount > 0 && <div className="flex justify-between text-black/60"><span>Tạm tính</span><span>{subtotal.toLocaleString("vi-VN")}đ</span></div>}{discount > 0 && <div className="flex justify-between"><span>Giảm giá</span><b>-{discount.toLocaleString("vi-VN")}đ</b></div>}<div className="flex items-end justify-between"><span className="text-sm text-black/60">Tổng cộng</span><strong className="text-2xl font-black">{total.toLocaleString("vi-VN")}đ</strong></div></div><button data-testid="continue-payment" disabled={!selected.length || previewQuery.isFetching} onClick={() => setLoginOpen(true)} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-black py-4 text-sm font-bold text-white disabled:opacity-40">Tiếp tục thanh toán <ChevronRight size={16} /></button><p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[10px] text-black/45"><ShieldCheck size={12} /> Thanh toán QR an toàn</p></aside>
           </div>
-        ) : (
+        ) : !movieQuery.isError ? (
           <div className="rounded-2xl border border-white/10 py-16 text-center text-white/40">Đang tải thông tin phim...</div>
-        )}
+        ) : null}
       </div>
       {loginOpen && <LoginModal name={customerName} email={customerEmail} setName={setCustomerName} setEmail={setCustomerEmail} onClose={() => setLoginOpen(false)} onContinue={() => { setLoginOpen(false); setPaymentOpen(true); }} />}
       {paymentOpen && <PaymentModal total={total} discount={discount} promotionName={preview?.promotionName} qrData={qrData} error={error} isPaying={isPaying} onClose={() => setPaymentOpen(false)} onSuccess={handlePay} />}

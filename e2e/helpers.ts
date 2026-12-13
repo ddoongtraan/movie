@@ -64,8 +64,8 @@ export async function ensureSeatSelected(page: Page) {
 export async function loginAdmin(page: Page) {
   await page.goto("/admin");
   await expect(page.getByRole("heading", { name: "Đăng nhập", exact: true })).toBeVisible();
-  await page.getByLabel("Email").fill("admin@vnuacinema.vn");
-  await page.getByLabel("Mật khẩu").fill("admin123");
+  await page.getByLabel("Email").fill(process.env.ADMIN_EMAIL || "admin@vnuacinema.vn");
+  await page.getByLabel("Mật khẩu").fill(process.env.ADMIN_PASSWORD || "admin123");
   await page.getByTestId("admin-login").click();
   await expect(page.getByRole("heading", { name: "Tổng quan" })).toBeVisible();
 }

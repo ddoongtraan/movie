@@ -1,0 +1,34 @@
+package tests;
+
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+
+import org.junit.Test;
+
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.AriaRole;
+
+import base.AdminSession;
+import base.BaseTest;
+
+public class AdminLoginTest extends BaseTest {
+
+    @Test
+    public void autha01_adminRequiresLogin() {
+        page.navigate(AdminSession.ADMIN_URL);
+        assertThat(page.locator("input[type='password']").first()).isVisible();
+        assertThat(page.getByRole(AriaRole.BUTTON,
+            new Page.GetByRoleOptions().setName("Đăng nhập").setExact(true))).isVisible();
+    }
+
+    @Test
+    public void autha08_fakeCredentialsMustBeRejected() {
+        page.navigate(AdminSession.ADMIN_URL);
+        page.getByLabel("Email", new Page.GetByLabelOptions().setExact(true)).fill("khongtontai@example.com");
+        page.locator("input[type='password']").first().fill("mat_khau_sai_123");
+        page.getByRole(AriaRole.BUTTON,
+            new Page.GetByRoleOptions().setName("Đăng nhập").setExact(true)).click();
+        assertThat(page.getByText(java.util.regex.Pattern.compile("Email hoặc mật khẩu|Chưa cấu hình đăng nhập"))).isVisible();
+        assertThat(page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Tổng quan").setExact(true))).hasCount(0);
+        assertThat(page.locator("input[type='password']").first()).isVisible();
+    }
+}

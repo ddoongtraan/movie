@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import { OAuth2Client } from "google-auth-library";
 import { RequestHandler } from "express";
 import { z } from "zod";
@@ -107,3 +108,20 @@ async function findOrCreateGoogleUser(
     return created;
   });
 }
+
+
+export const loginWithPassword: RequestHandler = async (req, res) => {
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD;
+  if (!email || !password) {
+    return res.status(503).json({ error: "Chưa cấu hình đăng nhập admin trên server" });
+  }
+  const supplied = z.object({ email: z.string().email(), password: z.string().min(1) }).safeParse(req.body);
+  if (!supplied.success) return res.status(400).json({ error: "Email hoặc mật khẩu không hợp lệ" });
+  const expected = Buffer.from(password);
+  const actual = Buffer.from(supplied.data.password);
+  if (supplied.data.email.trim().toLowerCase() !== email || actual.length !== expected.length || !timingSafeEqual(actual, expected)) {
+    return res.status(401).json({ error: "Email hoặc mật khẩu không đúng" });
+  }
+  return res.json({ authenticated: true });
+};

@@ -32,6 +32,7 @@ import {
   UserStatus,
 } from "@shared/api";
 import { GoogleSignInButton } from "@/components/google-sign-in";
+import { apiFetch } from "@/lib/api";
 import { mediaUrl } from "@/lib/api";
 import { PromotionAdmin } from "@/components/promotion-admin";
 import {
@@ -294,6 +295,19 @@ function AdminLogin({ onLogin }: { onLogin: () => void }) {
   const [error, setError] = useState("");
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
 
+  const handlePasswordLogin = async () => {
+    setError("");
+    setIsGoogleLoading(true);
+    try {
+      await apiFetch("/auth/admin/login", { method: "POST", body: JSON.stringify({ email, password }) });
+      onLogin();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Không đăng nhập được");
+    } finally {
+      setIsGoogleLoading(false);
+    }
+  };
+
   const handleGoogle = async (credential: string) => {
     setError("");
     setIsGoogleLoading(true);
@@ -322,9 +336,9 @@ function AdminLogin({ onLogin }: { onLogin: () => void }) {
         </Link>
         <div className="mt-12">
           <h1 className="mt-3 text-3xl font-black tracking-[-0.06em]">Đăng nhập </h1>
-          <label className="mt-8 block text-xs font-semibold text-white/55">Email<input value={email} onChange={(event) => setEmail(event.target.value)} placeholder="admin@vnuacinema.vn" className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none focus:border-[#e6ff54]" /></label>
+          <label className="mt-8 block text-xs font-semibold text-white/55">Email<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="admin@vnuacinema.vn" className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none focus:border-[#e6ff54]" /></label>
           <label className="mt-4 block text-xs font-semibold text-white/55">Mật khẩu<input value={password} onChange={(event) => setPassword(event.target.value)} type="password" placeholder="••••••••" className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none focus:border-[#e6ff54]" /></label>
-          <button data-testid="admin-login" disabled={!email || !password || isGoogleLoading} onClick={onLogin} className="mt-6 w-full rounded-xl bg-[#e6ff54] py-3.5 text-sm font-bold text-black disabled:opacity-40">Đăng nhập</button>
+          <button data-testid="admin-login" disabled={!email || !password || isGoogleLoading} onClick={handlePasswordLogin} className="mt-6 w-full rounded-xl bg-[#e6ff54] py-3.5 text-sm font-bold text-black disabled:opacity-40">Đăng nhập</button>
           <div className="my-5 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white/30">
             <span className="h-px flex-1 bg-white/10" />
             hoặc

@@ -1,0 +1,5 @@
+target/
+auth.json
+.classpath
+.project
+.settings/
