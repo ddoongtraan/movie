@@ -13,7 +13,7 @@ try {
     $caPath = Join-Path (Get-Location) 'target/windows-ca.pem'
     [IO.File]::WriteAllText($caPath, ($pem -join "`n"), [Text.Encoding]::ASCII)
     $env:NODE_EXTRA_CA_CERTS = $caPath
-    & mvn '-Djavax.net.ssl.trustStoreType=Windows-ROOT' '-Djavax.net.ssl.trustStore=NONE' "-Dbase.url=$BaseUrl" "-Dapi.url=$ApiUrl" test
+    & mvn '-Djavax.net.ssl.trustStoreType=Windows-ROOT' '-Djavax.net.ssl.trustStore=NONE' "-Dbase.url=$BaseUrl" "-Dapi.url=$ApiUrl" '-DforkCount=0' test
     $testExit = $LASTEXITCODE
 } finally {
     $env:NODE_EXTRA_CA_CERTS = $previousCa
