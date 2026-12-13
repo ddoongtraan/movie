@@ -1,5 +1,12 @@
 package tests;
 
+import java.util.*;
+import java.time.LocalDate;
+import pages.BookingPage;
+import base.AdminSession;
+import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.options.RequestOptions;
+
 import base.*;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -65,5 +72,33 @@ public class HomeExcelTest extends ExcelReadOnlySupport {
         BoundingBox a=cards().nth(0).boundingBox(),b=cards().nth(1).boundingBox();
         assertEquals("Cards must share the same column",a.x,b.x,1.0);
         assertTrue("Second card must be below first",b.y>a.y);
+    }
+
+
+    @org.junit.experimental.categories.Category(base.CoreCase.class)
+    @Test
+    @base.ExcelCase("HOME-01")
+    public void home01_pageLoads() {
+        home();
+        assertThat(page).hasTitle(Pattern.compile("VNUA Cinema"));
+        assertThat(page.getByText("Dune: Part Two").first()).isVisible();
+    }
+
+    @org.junit.experimental.categories.Category(base.CoreCase.class)
+    @Test
+    @base.ExcelCase("HOME-05")
+    public void home05_filterNowShowing() {
+        home();
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Đang chiếu")).first().click();
+        assertThat(page.getByText("The Wild Robot").first()).isVisible();
+        assertThat(page.getByText("Furiosa")).hasCount(0);
+    }
+
+    @org.junit.experimental.categories.Category(base.CoreCase.class)
+    @Test
+    @base.ExcelCase("HOME-11")
+    public void home11_unknownRouteShows404() {
+        page.navigate(BASE_URL + "/duong-dan-khong-ton-tai", new com.microsoft.playwright.Page.NavigateOptions().setWaitUntil(com.microsoft.playwright.options.WaitUntilState.DOMCONTENTLOADED));
+        assertThat(page.getByText("404").first()).isVisible();
     }
 }

@@ -16,7 +16,7 @@ try {
     [IO.File]::WriteAllText($caPath, ($pem -join "`n"), [Text.Encoding]::ASCII)
     $env:NODE_EXTRA_CA_CERTS = $caPath
     $selector = switch ($Suite) {
-        'core' { 'HomeTest,BookingTest,VoucherTest,ApiTest,AdminLoginTest,AdminAreaTest' }
+        'core' { 'suites.CoreTestSuite' }
         'readonly' { 'suites.ReadOnlyExcelSuite' }
         default { 'suites.ExcelTestSuite' }
     }

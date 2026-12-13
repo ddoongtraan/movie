@@ -4,7 +4,7 @@ Dùng JDK 21, Maven, Playwright Java 1.49.0 và JUnit 4.13.2. Bộ Excel chứa 
 
 ## Mở và chạy
 
-1. Chọn project trong Eclipse, nhấn F5.
+1. Chọn project trong Eclipse, nhấn F5, sau đó Project > Clean > chọn vnua-automation > Clean.
 2. Chuột phải project > Maven > Update Project > OK.
 3. Mở src/test/java > suites.
 4. Chuột phải ExcelTestSuite.java > Run As > JUnit Test để chạy cả 102 ca.
@@ -33,7 +33,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run-tests.ps1 -Suite a
 
 core chạy 20 ca cũ. readonly chạy 81 ca mới. all chạy 102 ca. Toàn bộ có code là 102 vì có thêm SEC-01 chỉ dành cho API loopback với AUTOTEST_DISPOSABLE=1.
 
-Suite all vẫn chứa hai ca VoucherTest cũ: tạo chương trình AUTOTEST có tên duy nhất và tự xóa sau test. Các lớp ExcelTest mới không tạo đơn vé, không xác nhận thanh toán, không tải tệp hoặc thay đổi dữ liệu thật. Có chặn request ghi dữ liệu từ trình duyệt trong lớp hỗ trợ.
+Suite all vẫn chứa hai ca VCH-01/VCH-04 trong VoucherExcelTest: tạo chương trình AUTOTEST có tên duy nhất và tự xóa sau test. Các ca bổ sung không tạo đơn vé, không xác nhận thanh toán, không tải tệp hoặc thay đổi dữ liệu thật. Có chặn request ghi dữ liệu từ trình duyệt trong lớp hỗ trợ.
 
 ## Mã Excel và kết quả
 
@@ -61,20 +61,22 @@ Không sửa kỳ vọng để làm test xanh khi web thiếu chức năng. Mộ
 
 | Nhóm | Số ca có code | Lớp Java |
 |---|---:|---|
-| HOME | 12 | HomeExcelTest, HomeTest |
-| SRCH | 7 | HomeTest, SearchExcelTest |
+| HOME | 12 | HomeExcelTest |
+| SRCH | 7 | SearchExcelTest |
 | TRL | 5 | TrailerExcelTest |
-| BOOK | 16 | BookingExcelTest, BookingTest |
-| VCH | 9 | VoucherExcelTest, VoucherTest |
+| BOOK | 16 | BookingExcelTest |
+| VCH | 9 | VoucherExcelTest |
 | PAY | 5 | PaymentExcelTest |
-| AUTHA | 4 | AdminAuthExcelTest, AdminLoginTest |
-| DASH | 5 | AdminAreaTest, DashboardExcelTest |
-| MOV | 2 | AdminAreaTest, MovieExcelTest |
+| AUTHA | 4 | AdminAuthExcelTest |
+| DASH | 5 | DashboardExcelTest |
+| MOV | 2 | MovieExcelTest |
 | SHOW | 5 | ShowtimeExcelTest |
 | CIN | 3 | CinemaExcelTest |
 | USR | 2 | UserExcelTest |
 | ADBK | 4 | AdminBookingExcelTest |
 | PROMO | 3 | PromotionExcelTest |
-| API | 9 | ApiExcelTest, ApiTest |
+| API | 9 | ApiExcelTest |
 | SEC | 4 | SecurityExcelTest |
 | NFR | 7 | NonFunctionalExcelTest |
+
+Đã gom thành 17 lớp theo nhóm. CoreTestSuite chạy 20 ca ban đầu, ReadOnlyExcelSuite chạy 81 ca bổ sung, ExcelTestSuite chạy đủ 102 ca. Tên lớp cũ trong lịch sử JUnit thuộc các lượt chạy trước.

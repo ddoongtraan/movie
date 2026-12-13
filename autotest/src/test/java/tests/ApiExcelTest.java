@@ -1,5 +1,13 @@
 package tests;
 
+import java.util.*;
+import java.time.LocalDate;
+import java.util.regex.Pattern;
+import pages.BookingPage;
+import base.AdminSession;
+import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.options.RequestOptions;
+
 import base.*;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -23,5 +31,50 @@ public class ApiExcelTest extends ExcelReadOnlySupport {
     @Test @ExcelCase(value="API-11",scope="Invalid voucher-preview payload; no persistent writes") public void API_11_invalidPayloadTypes() {
         APIResponse r=quote("INVALID-PAYLOAD-TEST","not-a-number");assertEquals(400,r.status());
         assertTrue(JsonParser.parseString(r.text()).getAsJsonObject().has("error"));
+    }
+
+
+    @org.junit.experimental.categories.Category(base.CoreCase.class)
+    @Test
+    @base.ExcelCase("API-01")
+    public void api01_ping() {
+        APIResponse res = page.request().get(API_URL + "/api/ping");
+        assertEquals(200, res.status());
+        assertTrue(res.text().contains("message"));
+    }
+
+    @org.junit.experimental.categories.Category(base.CoreCase.class)
+    @Test
+    @base.ExcelCase("API-02")
+    public void api02_health() {
+        APIResponse res = page.request().get(API_URL + "/api/health");
+        assertEquals(200, res.status());
+        assertTrue(res.text().replace(" ", "").contains("\"ok\":true"));
+    }
+
+    @org.junit.experimental.categories.Category(base.CoreCase.class)
+    @Test
+    @base.ExcelCase("API-03")
+    public void api03_listMovies() {
+        APIResponse res = page.request().get(API_URL + "/api/movies");
+        assertEquals(200, res.status());
+        assertTrue(res.text().contains("Dune: Part Two"));
+    }
+
+    @org.junit.experimental.categories.Category(base.CoreCase.class)
+    @Test
+    @base.ExcelCase("API-05")
+    public void api05_unknownMovieReturns404() {
+        APIResponse res = page.request().get(API_URL + "/api/movies/invalid-id");
+        assertEquals(404, res.status());
+    }
+
+    @org.junit.experimental.categories.Category(base.CoreCase.class)
+    @Test
+    @base.ExcelCase("API-14")
+    public void api14_dashboardStats() {
+        APIResponse res = page.request().get(API_URL + "/api/stats");
+        assertEquals(200, res.status());
+        assertTrue(res.text().contains("revenueByDay"));
     }
 }

@@ -1,6 +1,6 @@
 # Java automation for VNUA Cinema
 
-Java 21, Maven, Playwright 1.49 and JUnit 4. Contains 20 core tests and 82 additional Excel-mapped tests (102 coded cases). See HUONG_DAN_ECLIPSE.md and TESTCASE_MAPPING.csv for prerequisites and cases not yet automated. Import this folder as an Existing Maven Project in Eclipse.
+Java 21, Maven, Playwright 1.49 and JUnit 4. Contains 20 core tests and 82 additional Excel-mapped tests (102 coded cases across 17 group classes). See HUONG_DAN_ECLIPSE.md and TESTCASE_MAPPING.csv for prerequisites and cases not yet automated. Import this folder as an Existing Maven Project in Eclipse.
 
 ## Run on Windows
 
@@ -18,7 +18,7 @@ On other platforms use `mvn test -Dheadless=true -Dbase.url=... -Dapi.url=...` w
 
 Install Chromium once if missing: `mvn exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install chromium"`.
 
-For Eclipse, use Java 21, Maven > Update Project, then Run As > JUnit Test on `src/test/java`. Configure `ADMIN_PASSWORD` in the run configuration environment. If a corporate antivirus/proxy inserts certificates, provide `NODE_EXTRA_CA_CERTS` pointing to a trusted CA PEM exported by the runner.
+For Eclipse, use Java 21, Maven > Update Project, then Run As > JUnit Test on `suites/ExcelTestSuite.java`. Configure `ADMIN_PASSWORD` in the run configuration environment. If a corporate antivirus/proxy inserts certificates, provide `NODE_EXTRA_CA_CERTS` pointing to a trusted CA PEM exported by the runner.
 
 ## Coverage and test data
 

@@ -1,38 +1,38 @@
 ﻿ID Excel,Sheet,Dòng Excel,Tên ca,Tình trạng code,Lớp Java,Hàm Java,Phạm vi
-HOME-01,TC_HOME,11,Trang chủ tải thành công,Có code,HomeTest,home01_pageLoads,Full
+HOME-01,TC_HOME,11,Trang chủ tải thành công,Có code,HomeExcelTest,home01_pageLoads,Full
 HOME-02,TC_HOME,12,Hiển thị đúng thẻ thông tin phim,Có code,HomeExcelTest,HOME_02_movieCardDetails,Full
 HOME-03,TC_HOME,13,Nút Chọn suất chiếu trên phim đang chiếu,Có code,HomeExcelTest,HOME_03_bookNowShowingMovie,Full
 HOME-04,TC_HOME,14,Lọc tab Tất cả,Có code,HomeExcelTest,HOME_04_allSeedMovies,Full
-HOME-05,TC_HOME,15,Lọc phim đang chiếu,Có code,HomeTest,home05_filterNowShowing,Full
+HOME-05,TC_HOME,15,Lọc phim đang chiếu,Có code,HomeExcelTest,home05_filterNowShowing,Full
 HOME-06,TC_HOME,16,Lọc tab Sắp chiếu,Có code,HomeExcelTest,HOME_06_comingSoonFilter,Full
 HOME-07,TC_HOME,17,Hiển thị khu vực lịch chiếu nhanh 7 ngày,Có code,HomeExcelTest,HOME_07_sevenDayCinemaSchedule,Full
 HOME-08,TC_HOME,18,Chuyển đổi rạp ở lịch chiếu trang chủ,Có code,HomeExcelTest,HOME_08_changeCinemaInHomeSchedule,Full
 HOME-09,TC_HOME,19,Hiển thị danh sách khuyến mại đang chạy,Có code,HomeExcelTest,HOME_09_seedActivePromotions,Full
 HOME-10,TC_HOME,20,Điều hướng nút Đăng nhập trên header,Có code,HomeExcelTest,HOME_10_customerLoginFromHeader,Full
-HOME-11,TC_HOME,21,Hiển thị 404 cho đường dẫn không tồn tại,Có code,HomeTest,home11_unknownRouteShows404,Full
+HOME-11,TC_HOME,21,Hiển thị 404 cho đường dẫn không tồn tại,Có code,HomeExcelTest,home11_unknownRouteShows404,Full
 HOME-12,TC_HOME,22,Hiển thị đáp ứng (Responsive),Có code,HomeExcelTest,HOME_12_mobileSingleColumn,Full
-SRCH-01,TC_SRCH,11,Tìm phim bằng từ khóa Dune,Có code,HomeTest,srch01_searchByExactName,Full
+SRCH-01,TC_SRCH,11,Tìm phim bằng từ khóa Dune,Có code,SearchExcelTest,srch01_searchByExactName,Full
 SRCH-02,TC_SRCH,12,Tìm kiếm không phân biệt hoa/thường,Có code,SearchExcelTest,SRCH_02_caseInsensitive,Full
 SRCH-03,TC_SRCH,13,Tìm kiếm theo thể loại phim,Có code,SearchExcelTest,SRCH_03_searchByGenre,Full
 SRCH-04,TC_SRCH,14,Tìm kiếm với từ khóa không khớp,Có code,SearchExcelTest,SRCH_04_unmatchedKeyword,Full
 SRCH-05,TC_SRCH,15,Xóa từ khóa tìm kiếm khôi phục danh sách,Có code,SearchExcelTest,SRCH_05_clearRestoresMovies,Full
 SRCH-06,TC_SRCH,16,Kết hợp từ khóa tìm kiếm và bộ lọc trạng thái,Có code,SearchExcelTest,SRCH_06_combineSearchAndStatus,Full
-SRCH-07,TC_SRCH,17,Không thực thi script trong ô tìm kiếm,Có code,HomeTest,srch07_scriptInputIsNotExecuted,Full
+SRCH-07,TC_SRCH,17,Không thực thi script trong ô tìm kiếm,Có code,SearchExcelTest,srch07_scriptInputIsNotExecuted,Full
 TRL-01,TC_TRL,11,Mở modal trailer phim nổi bật,Có code,TrailerExcelTest,TRL_01_openFeaturedTrailer,Full
 TRL-02,TC_TRL,12,Đóng modal trailer bằng nút đóng,Có code,TrailerExcelTest,TRL_02_closeByButton,Close button; Escape is not covered
 TRL-03,TC_TRL,13,Đóng modal trailer khi nhấn vùng nền tối,Có code,TrailerExcelTest,TRL_03_closeByBackdrop,Full
 TRL-04,TC_TRL,14,Phim chưa có tệp trailer,Có code,TrailerExcelTest,TRL_04_missingTrailerMessage,Full
 TRL-05,TC_TRL,15,Phát trailer tệp MP4 đã tải lên từ Admin,Có code,TrailerExcelTest,TRL_05_uploadedMp4Loads,Full
-BOOK-01,TC_BOOK,11,Mở đặt vé từ trang chủ,Có code,BookingTest,book01_openBookingFromHome,Full
+BOOK-01,TC_BOOK,11,Mở đặt vé từ trang chủ,Có code,BookingExcelTest,book01_openBookingFromHome,Full
 BOOK-02,TC_BOOK,12,Hiển thị 7 ngày chiếu tính từ hôm nay,Có code,BookingExcelTest,BOOK_02_sevenConsecutiveDays,Full
 BOOK-03,TC_BOOK,13,Hiển thị 5 khung giờ chiếu mặc định,Có code,BookingExcelTest,BOOK_03_fiveDefaultTimes,Full
 BOOK-04,TC_BOOK,14,Tự động khởi tạo suất chiếu nếu chưa có trong DB,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
 BOOK-05,TC_BOOK,15,Hiển thị sơ đồ 64 ghế (A1–H8),Có code,BookingExcelTest,BOOK_05_sixtyFourSeatLabels,Full
 BOOK-06,TC_BOOK,16,Chọn 1 ghế trống và tính tiền 95.000đ,Có code,BookingExcelTest,BOOK_06_oneFreeSeatCosts95000,Full
-BOOK-07,TC_BOOK,17,Chọn 4 ghế và kiểm tra tổng 380.000đ,Có code,BookingTest,book07_fourSeatsTotal380000,Full
+BOOK-07,TC_BOOK,17,Chọn 4 ghế và kiểm tra tổng 380.000đ,Có code,BookingExcelTest,book07_fourSeatsTotal380000,Full
 BOOK-08,TC_BOOK,18,Bỏ chọn ghế đang chọn,Có code,BookingExcelTest,BOOK_08_deselectSeat,Full
 BOOK-09,TC_BOOK,19,Không cho phép chọn ghế đã bán,Có code,BookingExcelTest,BOOK_09_soldSeatsCannotBeSelected,Full
-BOOK-10,TC_BOOK,20,Vô hiệu hóa thanh toán khi không chọn ghế,Có code,BookingTest,book10_continueDisabledWithoutSeat,Full
+BOOK-10,TC_BOOK,20,Vô hiệu hóa thanh toán khi không chọn ghế,Có code,BookingExcelTest,book10_continueDisabledWithoutSeat,Full
 BOOK-11,TC_BOOK,21,Đổi giờ chiếu làm mới sơ đồ ghế,Có code,BookingExcelTest,BOOK_11_changingTimeClearsSelection,Full
 BOOK-12,TC_BOOK,22,Đổi ngày chiếu làm mới giờ và ghế,Có code,BookingExcelTest,BOOK_12_changingDateReloadsShowtimes,Full
 BOOK-13,TC_BOOK,23,Ẩn hoặc khóa các suất chiếu đã qua giờ,Có code,BookingExcelTest,BOOK_13_pastTimesDisabled,Full
@@ -40,11 +40,11 @@ BOOK-14,TC_BOOK,24,Chọn rạp chiếu trên trang đặt vé,Có code,BookingE
 BOOK-15,TC_BOOK,25,Đặt toàn bộ 64 ghế trống của một phòng,Có code,BookingExcelTest,BOOK_15_selectAllFreeSeats,Full
 BOOK-16,TC_BOOK,26,Xử lý tranh chấp khi 2 người cùng đặt 1 ghế,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
 BOOK-17,TC_BOOK,27,Nút Quay lại khám phá từ trang đặt vé,Có code,BookingExcelTest,BOOK_17_backToExplore,Full
-BOOK-18,TC_BOOK,28,Thông báo phim không tồn tại,Có code,BookingTest,book18_unknownMovieShowsNotFound,Full
-VCH-01,TC_VCH,11,Áp dụng voucher giảm 20% cho một ghế,Có code,VoucherTest,vch01_percentVoucherOnOneSeat,Full
+BOOK-18,TC_BOOK,28,Thông báo phim không tồn tại,Có code,BookingExcelTest,book18_unknownMovieShowsNotFound,Full
+VCH-01,TC_VCH,11,Áp dụng voucher giảm 20% cho một ghế,Có code,VoucherExcelTest,vch01_percentVoucherOnOneSeat,Full
 VCH-02,TC_VCH,12,Áp dụng voucher giảm 30.000đ (GIAM30K) đủ điều kiện,Có code,VoucherExcelTest,VCH_02_amountDiscountWithTwoSeats,Full
 VCH-03,TC_VCH,13,Nhấn chọn nhanh thẻ gợi ý voucher trên giao diện,Có code,VoucherExcelTest,VCH_03_quickSuggestionAppliesVoucher,Full
-VCH-04,TC_VCH,14,Từ chối voucher chưa đủ hai ghế,Có code,VoucherTest,vch04_amountVoucherRejectedForOneSeat,Full
+VCH-04,TC_VCH,14,Từ chối voucher chưa đủ hai ghế,Có code,VoucherExcelTest,vch04_amountVoucherRejectedForOneSeat,Full
 VCH-05,TC_VCH,15,Từ chối mã voucher không tồn tại,Có code,VoucherExcelTest,VCH_05_unknownVoucherReturns404,Full
 VCH-06,TC_VCH,16,Từ chối mã voucher rỗng,Có code,VoucherExcelTest,VCH_06_emptyVoucherRejected,Full
 VCH-07,TC_VCH,17,Từ chối voucher của chương trình đã kết thúc,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
@@ -63,21 +63,21 @@ PAY-07,TC_PAY,17,Đóng modal QR giữa chừng chưa thanh toán,Có code,Payme
 PAY-08,TC_PAY,18,Xác thực giao dịch chuyển khoản thực tế trước khi cấp vé,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
 PAY-09,TC_PAY,19,Chống thanh toán lặp hai lần cho cùng một đơn vé,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
 PAY-10,TC_PAY,20,Nút Về trang chủ sau khi nhận vé điện tử,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
-AUTHA-01,TC_AUTHA,11,Yêu cầu đăng nhập khi truy cập admin,Có code,AdminLoginTest,autha01_adminRequiresLogin,Full
+AUTHA-01,TC_AUTHA,11,Yêu cầu đăng nhập khi truy cập admin,Có code,AdminAuthExcelTest,autha01_adminRequiresLogin,Full
 AUTHA-02,TC_AUTHA,12,Đăng nhập Admin hợp lệ qua Google,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
 AUTHA-03,TC_AUTHA,13,Từ chối tài khoản CUSTOMER đăng nhập Admin,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
 AUTHA-04,TC_AUTHA,14,Từ chối tài khoản Google lạ chưa có trong DB,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
 AUTHA-05,TC_AUTHA,15,Từ chối tài khoản Admin có trạng thái LOCKED,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
 AUTHA-06,TC_AUTHA,16,Đăng xuất khỏi trang quản trị,Có code,AdminAuthExcelTest,AUTHA_06_logout,Full
 AUTHA-07,TC_AUTHA,17,Kiểm tra giao diện màn hình đăng nhập Admin,Có code,AdminAuthExcelTest,AUTHA_07_loginScreenElements,Full
-AUTHA-08,TC_AUTHA,18,Từ chối thông tin admin không hợp lệ,Có code,AdminLoginTest,autha08_fakeCredentialsMustBeRejected,Full
-DASH-01,TC_DASH,11,Kiểm tra bốn thẻ tổng quan admin,Có code,AdminAreaTest,dash01_fourSummaryCards,Full
+AUTHA-08,TC_AUTHA,18,Từ chối thông tin admin không hợp lệ,Có code,AdminAuthExcelTest,autha08_fakeCredentialsMustBeRejected,Full
+DASH-01,TC_DASH,11,Kiểm tra bốn thẻ tổng quan admin,Có code,DashboardExcelTest,dash01_fourSummaryCards,Full
 DASH-02,TC_DASH,12,Doanh thu chỉ cộng các đơn PAID,Có code,DashboardExcelTest,DASH_02_revenueCountsOnlyPaidBookings,Full
 DASH-03,TC_DASH,13,Cập nhật số liệu sau khi phát sinh đơn vé mới,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
 DASH-04,TC_DASH,14,Hiển thị biểu đồ Doanh thu 7 ngày,Có code,DashboardExcelTest,DASH_04_sevenDayRevenueChart,Full
 DASH-05,TC_DASH,15,Khối Truy cập nhanh điều hướng đúng,Có code,DashboardExcelTest,DASH_05_quickNavigation,Full
 DASH-06,TC_DASH,16,Đếm chính xác số lượng phim đang chiếu,Có code,DashboardExcelTest,DASH_06_seedShowingMovieCount,Full
-MOV-01,TC_MOV,11,Kiểm tra phim khởi tạo trong admin,Có code,AdminAreaTest,mov01_movieListShowsSeedMovies,Full
+MOV-01,TC_MOV,11,Kiểm tra phim khởi tạo trong admin,Có code,MovieExcelTest,mov01_movieListShowsSeedMovies,Full
 MOV-02,TC_MOV,12,Mở form thêm phim mới,Có code,MovieExcelTest,MOV_02_openNewMovieFormWithoutSaving,Full
 MOV-03,TC_MOV,13,Thêm phim mới thành công,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
 MOV-04,TC_MOV,14,Chặn lưu khi bỏ trống tên phim,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
@@ -143,11 +143,11 @@ PROMO-15,TC_PROMO,25,Xóa chương trình chưa có mã được dùng,Chưa t�
 PROMO-16,TC_PROMO,26,Giảm tổng số lượng voucher thấp hơn số mã đã phát/dùng,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
 PROMO-17,TC_PROMO,27,Chặn xóa chương trình đã có voucher được sử dụng,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
 PROMO-18,TC_PROMO,28,Dọn dẹp dữ liệu chương trình test,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
-API-01,TC_API,11,Kiểm tra API ping,Có code,ApiTest,api01_ping,Full
-API-02,TC_API,12,Kiểm tra API health,Có code,ApiTest,api02_health,Full
-API-03,TC_API,13,Kiểm tra danh sách phim từ API,Có code,ApiTest,api03_listMovies,Full
+API-01,TC_API,11,Kiểm tra API ping,Có code,ApiExcelTest,api01_ping,Full
+API-02,TC_API,12,Kiểm tra API health,Có code,ApiExcelTest,api02_health,Full
+API-03,TC_API,13,Kiểm tra danh sách phim từ API,Có code,ApiExcelTest,api03_listMovies,Full
 API-04,TC_API,14,Lấy danh sách phim nổi bật,Có code,ApiExcelTest,API_04_featuredMovie,Full
-API-05,TC_API,15,Kiểm tra API chi tiết phim không tồn tại,Có code,ApiTest,api05_unknownMovieReturns404,Full
+API-05,TC_API,15,Kiểm tra API chi tiết phim không tồn tại,Có code,ApiExcelTest,api05_unknownMovieReturns404,Full
 API-06,TC_API,16,Tạo đơn đặt vé hợp lệ,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
 API-07,TC_API,17,Đặt trùng ghế đã có người giữ/mua,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
 API-08,TC_API,18,Thanh toán đơn vé hợp lệ,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
@@ -156,7 +156,7 @@ API-10,TC_API,20,Xem trước voucher không đủ số ghế,Có code,ApiExcelT
 API-11,TC_API,21,Kiểm tra validation Zod khi gửi dữ liệu sai kiểu,Có code,ApiExcelTest,API_11_invalidPayloadTypes,Invalid voucher-preview payload; no persistent writes
 API-12,TC_API,22,Đổi trạng thái voucher đã sử dụng,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
 API-13,TC_API,23,Cấp phát vượt quá 500 voucher/chương trình,Chưa tự động hóa,,,Cần môi trường/fixture riêng hoặc kiểm tra thủ công; chưa có kết quả chạy
-API-14,TC_API,24,Kiểm tra thống kê dashboard qua API,Có code,ApiTest,api14_dashboardStats,Full
+API-14,TC_API,24,Kiểm tra thống kê dashboard qua API,Có code,ApiExcelTest,api14_dashboardStats,Full
 SEC-01,TC_SEC,11,Bảo vệ các API ghi/quản trị khi thiếu token xác thực,Có code,SecurityExcelTest,SEC_01_anonymousManagementWritesRejected,Full
 SEC-02,TC_SEC,12,Chống vượt qua màn hình đăng nhập Admin phía client,Có code,SecurityExcelTest,SEC_02_serverValidatesAdminLogin,Full
 SEC-03,TC_SEC,13,Chống chèn mã độc XSS tại ô tìm kiếm và form,Có code,SecurityExcelTest,SEC_03_xssInputsDoNotExecute,Search and customer-name fields; bounded dialog observation

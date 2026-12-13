@@ -1,5 +1,12 @@
 package tests;
 
+import java.util.*;
+import java.time.LocalDate;
+import java.util.regex.Pattern;
+import pages.BookingPage;
+import base.AdminSession;
+import com.microsoft.playwright.options.RequestOptions;
+
 import base.*;
 import org.junit.*;
 import static org.junit.Assert.*;
@@ -33,5 +40,15 @@ public class DashboardExcelTest extends ExcelAdminSupport {
         assertEquals(showing,getJson("/api/stats").getAsJsonObject("data").get("showingMovies").getAsLong());
         Locator card=page.locator("div.rounded-2xl").filter(new Locator.FilterOptions().setHas(page.getByText("Phim đang chiếu",new Page.GetByTextOptions().setExact(true)))).last();
         assertThat(card.getByText("3",new Locator.GetByTextOptions().setExact(true))).isVisible();
+    }
+
+
+    @org.junit.experimental.categories.Category(base.CoreCase.class)
+    @Test
+    @base.ExcelCase("DASH-01")
+    public void dash01_fourSummaryCards() {
+        for (String card : new String[] {"Vé hôm nay", "Doanh thu", "Phim đang chiếu", "Người dùng"}) {
+            assertThat(page.getByText(card).first()).isVisible();
+        }
     }
 }

@@ -8,7 +8,7 @@ import tests.*;
 
 /** New live-site cases only; no promotion fixtures, uploads or confirmed payments. */
 @RunWith(Categories.class)
-@Categories.ExcludeCategory(IsolatedData.class)
+@Categories.ExcludeCategory({IsolatedData.class, base.CoreCase.class})
 @Suite.SuiteClasses({
     HomeExcelTest.class, SearchExcelTest.class, TrailerExcelTest.class, BookingExcelTest.class,
     VoucherExcelTest.class, PaymentExcelTest.class, AdminAuthExcelTest.class,
